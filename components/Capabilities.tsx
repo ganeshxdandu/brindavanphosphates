@@ -3,15 +3,21 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 
+interface CapabilityOption {
+  label: string;
+  kind: "formulation" | "packaging";
+}
+
 interface CapabilityItem {
   id: string;
   name: string;
   metric: string;
   unit: string;
+  batchSize?: string;
   image: string;
   imageAlt: string;
   visualOffsetClass?: string;
-  options: string[];
+  options: CapabilityOption[];
 }
 
 const CAPABILITIES: CapabilityItem[] = [
@@ -24,12 +30,12 @@ const CAPABILITIES: CapabilityItem[] = [
     imageAlt: "Scored pharmaceutical tablet rendered in 3D",
     visualOffsetClass: "scale-[0.74]",
     options: [
-      "Uncoated",
-      "Film-Coated",
-      "Enteric-Coated",
-      "Bilayer",
-      "Alu-Alu",
-      "PVC/PVDC Blister",
+      { label: "Uncoated", kind: "formulation" },
+      { label: "Film-Coated", kind: "formulation" },
+      { label: "Enteric-Coated", kind: "formulation" },
+      { label: "Bilayer", kind: "formulation" },
+      { label: "Alu-Alu", kind: "packaging" },
+      { label: "PVC/PVDC Blister", kind: "packaging" },
     ],
   },
   {
@@ -40,22 +46,34 @@ const CAPABILITIES: CapabilityItem[] = [
     image: "/capabilities/capsules.png",
     imageAlt: "Two-tone pharmaceutical capsule with pellets rendered in 3D",
     visualOffsetClass: "scale-[0.94] translate-x-[1%]",
-    options: ["Hard Gelatin", "HPMC (Powder & Pellets)", "Alu-Alu", "Blister"],
+    options: [
+      { label: "Hard Gelatin", kind: "formulation" },
+      { label: "HPMC (Powder & Pellets)", kind: "formulation" },
+      { label: "Alu-Alu", kind: "packaging" },
+      { label: "Blister", kind: "packaging" },
+    ],
   },
   {
     id: "semisolids",
     name: "Semisolids",
     metric: "3.7M",
     unit: "tubes/month",
+    batchSize: "500–1,000 kg",
     image: "/capabilities/semisolids.png",
     imageAlt: "Pharmaceutical cream and ointment tube rendered in 3D",
     visualOffsetClass: "scale-[1.06] translate-x-[8%] translate-y-[6%]",
     options: [
-      "Creams",
-      "Ointments",
-      "Gels",
-      "Aluminium Tubes With Tamper-Evidence (15–50\u00A0G)",
-      "Lami Tubes With Tamper-Evidence (15–50\u00A0G)",
+      { label: "Creams", kind: "formulation" },
+      { label: "Ointments", kind: "formulation" },
+      { label: "Gels", kind: "formulation" },
+      {
+        label: "Aluminium Tubes With Tamper-Evidence (15–50\u00A0G)",
+        kind: "packaging",
+      },
+      {
+        label: "Lami Tubes With Tamper-Evidence (15–50\u00A0G)",
+        kind: "packaging",
+      },
     ],
   },
   {
@@ -63,10 +81,15 @@ const CAPABILITIES: CapabilityItem[] = [
     name: "Liquid Orals",
     metric: "1.4M",
     unit: "bottles/month",
+    batchSize: "1,000–3,000 L",
     image: "/capabilities/oral-liquids.png",
     imageAlt: "Pharmaceutical oral liquid glass bottle rendered in 3D",
     visualOffsetClass: "scale-[1.15] -translate-y-[3%]",
-    options: ["Syrups", "Suspensions", "PET & Glass (30–200 ML)"],
+    options: [
+      { label: "Syrups", kind: "formulation" },
+      { label: "Suspensions", kind: "formulation" },
+      { label: "PET & Glass (30–200 ML)", kind: "packaging" },
+    ],
   },
 ];
 
@@ -473,14 +496,27 @@ export function Capabilities() {
             <div className="mx-auto flex w-full max-w-[340px] flex-col items-center text-center lg:mx-0 lg:max-w-[325px] lg:items-start lg:text-left xl:max-w-[332px]">
               <div
                 key={`metric-${current.id}`}
-                className="animate-[fadeInUp_320ms_ease-out]"
+                className="flex animate-[fadeInUp_320ms_ease-out] flex-wrap items-center justify-center gap-5 lg:justify-start lg:gap-6"
               >
-                <p className="font-sans text-[38px] font-medium leading-none tracking-[-0.04em] text-heading tabular-nums min-[375px]:text-[42px] sm:text-[48px] xl:text-[54px]">
-                  {current.metric}
-                </p>
-                <p className="mt-1 font-sans text-[12px] font-normal tracking-[-0.01em] text-muted sm:text-[13px]">
-                  {current.unit}
-                </p>
+                <div>
+                  <p className="font-sans text-[38px] font-medium leading-none tracking-[-0.04em] text-heading tabular-nums min-[375px]:text-[42px] sm:text-[48px] xl:text-[54px]">
+                    {current.metric}
+                  </p>
+                  <p className="mt-1 font-sans text-[12px] font-normal tracking-[-0.01em] text-muted sm:text-[13px]">
+                    {current.unit}
+                  </p>
+                </div>
+
+                {current.batchSize && (
+                  <div className="border-l border-border-subtle pl-5 text-left">
+                    <p className="font-sans text-[11px] font-normal tracking-[-0.01em] text-muted sm:text-[12px]">
+                      Batch sizes
+                    </p>
+                    <p className="mt-0.5 font-sans text-[17px] font-medium leading-tight tracking-[-0.02em] text-heading tabular-nums sm:text-[20px]">
+                      {current.batchSize}
+                    </p>
+                  </div>
+                )}
               </div>
 
               <p className="mt-4 font-sans text-[11px] font-normal tracking-[-0.01em] text-muted sm:mt-6 sm:text-[12px]">
@@ -493,10 +529,14 @@ export function Capabilities() {
               >
                 {current.options.map((option) => (
                   <span
-                    key={option}
-                    className="inline-flex items-center rounded-full border border-border-subtle bg-card-tinted px-2.5 py-1 font-sans text-[10.5px] font-normal leading-tight tracking-[-0.01em] text-heading min-[375px]:text-[11px] sm:px-3 sm:py-[5px] sm:text-[12px]"
+                    key={option.label}
+                    className={`inline-flex items-center rounded-full border bg-card-tinted px-2.5 py-1 font-sans text-[10.5px] font-normal leading-tight tracking-[-0.01em] text-heading min-[375px]:text-[11px] sm:px-3 sm:py-[5px] sm:text-[12px] ${
+                      option.kind === "packaging"
+                        ? "border-dashed border-brand/35"
+                        : "border-solid border-brand/35"
+                    }`}
                   >
-                    {option}
+                    {option.label}
                   </span>
                 ))}
               </div>

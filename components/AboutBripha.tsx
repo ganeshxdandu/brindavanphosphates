@@ -23,11 +23,11 @@ const PILLARS: PillarCard[] = [
     Icon: Brain,
   },
   {
-    title: "Dedicated Manufacturing Sections",
+    title: "Fully equipped in-house quality control laboratory.",
     Icon: Lightning,
   },
   {
-    title: "Strategic connectivity for global markets.",
+    title: "Reliable turnaround with adherence to delivery timelines.",
     Icon: NavigationArrow,
   },
 ];

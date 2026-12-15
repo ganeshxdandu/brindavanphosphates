@@ -21,8 +21,7 @@ export function Hero() {
           </h1>
 
           <p className="mt-5 max-w-[372px] text-[15.5px] font-normal leading-[1.5] tracking-tight text-on-dark-body sm:text-[17px] md:mt-5 md:max-w-[385px] md:text-[16.5px] lg:mt-[18px] lg:max-w-[295px] lg:text-[15px] xl:mt-[24px] xl:max-w-[345px] xl:text-[17px] min-[1440px]:mt-[26px] min-[1440px]:max-w-[372px] min-[1440px]:text-[18.5px]">
-            Pharmaceutical contract manufacturing supported by established quality
-            systems, regulatory discipline and dedicated production facilities.
+            High-volume, scalable pharmaceutical manufacturing solutions tailored to diverse contract manufacturing requirements.
           </p>
 
           <div className="mt-7 sm:mt-8 md:mt-7 lg:mt-[26px] xl:mt-[36px] min-[1440px]:mt-[42px]">
@@ -94,7 +93,7 @@ export function Hero() {
                 strokeLinejoin="round"
               />
             </svg>
-            <span className="whitespace-nowrap">In-House Quality Control</span>
+            <span className="whitespace-nowrap">State FDA Licensed</span>
 
             {/* Leader line for tablet (sm, md) and desktop (xl+) upper shoulder */}
             <svg

@@ -174,14 +174,12 @@ export function CatalogueBrowser({ mode }: CatalogueBrowserProps) {
           id="catalogue-heading"
           className="font-sans text-[30px] font-medium leading-[1.14] tracking-[-0.03em] text-heading sm:text-[38px] lg:text-[42px]"
         >
-          Diverse Formulations.
-          <br />
-          One Standard Of <span className="text-brand">Precision.</span>
+          Our Product <span className="text-brand">Portfolio</span>
         </h2>
 
-        <p className="max-w-[360px] font-sans tracking-tight text-[20px] font-normal leading-[1.5] text-muted sm:text-[18px]">
-          {CATALOGUE.length} pharmaceutical formulations across four dosage forms
-          and a diverse range of therapeutic categories.
+        <p className="max-w-[420px] font-sans tracking-tight text-[20px] font-normal leading-[1.5] text-muted sm:text-[18px]">
+          A wide range of pharmaceutical formulations across tablets, capsules,
+          liquid orals and semi-solid preparations.
         </p>
       </div>
 
