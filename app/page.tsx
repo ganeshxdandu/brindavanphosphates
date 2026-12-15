@@ -5,8 +5,11 @@ import { Capabilities } from "@/components/Capabilities";
 import { CatalogueBrowser } from "@/components/CatalogueBrowser";
 import { Partnerships } from "@/components/Partnerships";
 import { Quality } from "@/components/Quality";
+import { CorporateFilm } from "@/components/CorporateFilm";
 import { GroupExpertise } from "@/components/GroupExpertise";
+import { Marquee } from "@/components/Marquee";
 import { FacilityGallery } from "@/components/FacilityGallery";
+import { ContactEnquiry } from "@/components/ContactEnquiry";
 
 export default function Home() {
   return (
@@ -18,8 +21,11 @@ export default function Home() {
       <CatalogueBrowser mode="preview" />
       <Partnerships />
       <Quality />
+      <CorporateFilm />
       <GroupExpertise />
+      <Marquee />
       <FacilityGallery />
+      <ContactEnquiry />
     </main>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { calSans, playfairDisplay } from "./fonts";
 import { EnquiryProvider } from "@/components/EnquiryProvider";
+import { Footer } from "@/components/Footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,7 +17,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${calSans.variable} ${playfairDisplay.variable} min-h-full antialiased`}
     >
       <body className="min-h-full bg-page font-sans text-body">
-        <EnquiryProvider>{children}</EnquiryProvider>
+        <EnquiryProvider>
+          {children}
+          <Footer />
+        </EnquiryProvider>
       </body>
     </html>
   );

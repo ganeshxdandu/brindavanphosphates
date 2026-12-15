@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { CheckCircle, X } from "@phosphor-icons/react";
 import type { Formulation } from "@/data/catalogue";
+import { submitEnquiry } from "@/lib/submitEnquiry";
 
 interface EnquiryModalProps {
   isOpen: boolean;
@@ -48,6 +49,8 @@ function EnquiryModalBody({
     buildDosageFormsSummary(selectedItems),
   );
   const [notes, setNotes] = useState(() => buildNotesSummary(selectedItems));
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -75,9 +78,34 @@ function EnquiryModalBody({
     setNotes(buildNotesSummary(remaining));
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitted(true);
+    if (submitting) return;
+
+    setSubmitting(true);
+    setSubmitError(null);
+
+    const result = await submitEnquiry({
+      fullName,
+      companyName,
+      workEmail,
+      phoneNumber,
+      requirement,
+      dosageForm,
+      notes,
+      source: "Catalogue Enquiry Modal",
+      selectedFormulations: selectedItems.map(
+        (item) => `${item.composition} (${item.form} — ${item.category})`,
+      ),
+    });
+
+    setSubmitting(false);
+
+    if (result.ok) {
+      setSubmitted(true);
+    } else {
+      setSubmitError(result.error);
+    }
   };
 
   const handleDone = () => {
@@ -311,11 +339,21 @@ function EnquiryModalBody({
               />
             </div>
 
+            {submitError && (
+              <p
+                role="alert"
+                className="mt-4 rounded-[8px] border border-red-200 bg-red-50 px-3.5 py-2.5 font-sans text-[13px] text-red-700"
+              >
+                {submitError}
+              </p>
+            )}
+
             <button
               type="submit"
-              className="mt-6 flex h-[48px] w-full cursor-pointer items-center justify-center rounded-[8px] bg-brand font-sans text-[14px] font-medium tracking-[-0.02em] text-white transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
+              disabled={submitting}
+              className="mt-6 flex h-[48px] w-full cursor-pointer items-center justify-center rounded-[8px] bg-brand font-sans text-[14px] font-medium tracking-[-0.02em] text-white transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:cursor-not-allowed disabled:opacity-70"
             >
-              Send Enquiry
+              {submitting ? "Sending Enquiry..." : "Send Enquiry"}
             </button>
           </form>
           )}

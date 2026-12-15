@@ -2,7 +2,21 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { ArrowsOutSimple, CaretLeft, CaretRight, X } from "@phosphor-icons/react";
+import {
+  ArrowsOutSimple,
+  Boat,
+  CaretLeft,
+  CaretRight,
+  Train,
+  Truck,
+  X,
+} from "@phosphor-icons/react";
+
+const CONNECTIVITY_INDICATORS = [
+  { label: "Road Connectivity", Icon: Truck },
+  { label: "Rail Connectivity", Icon: Train },
+  { label: "Proximity to Major Ports", Icon: Boat },
+] as const;
 
 type FacilityCategory =
   | "Oral Solids"
@@ -386,6 +400,43 @@ export function FacilityGallery() {
           </div>
         </div>
       )}
+
+      {/* Strategic Location & Connectivity */}
+      <div className="mx-auto mt-10 w-full max-w-[1440px] px-4 sm:mt-12 sm:px-8 lg:mt-14 lg:px-[36px]">
+        <div className="border-t border-border-subtle pt-8 sm:pt-10 lg:pt-12">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+            <div className="max-w-[540px]">
+              <h3 className="font-sans text-[20px] font-medium leading-[1.25] tracking-[-0.025em] text-brand sm:text-[22px] lg:text-[24px]">
+                Strategically Located for Global Connectivity
+              </h3>
+              <p className="mt-2 font-sans text-[14px] font-normal leading-[1.55] tracking-[-0.01em] text-muted sm:text-[15px]">
+                Located in{" "}
+                <span className="rounded-[5px] bg-brand/[0.08] px-1.5 py-0.5 font-medium text-brand box-decoration-clone">
+                  Panoli GIDC, Gujarat
+                </span>
+                , with excellent road and rail connectivity and proximity to
+                major ports to support export orders.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6 lg:shrink-0 lg:gap-9">
+              {CONNECTIVITY_INDICATORS.map(({ label, Icon }) => (
+                <div key={label} className="flex items-center gap-2.5">
+                  <Icon
+                    size={20}
+                    weight="regular"
+                    className="shrink-0 text-brand"
+                    aria-hidden="true"
+                  />
+                  <span className="font-sans text-[14px] font-medium leading-[1.35] tracking-[-0.015em] text-brand">
+                    {label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
 
       {/* Editorial Lightbox Modal */}
       {activePhoto && (

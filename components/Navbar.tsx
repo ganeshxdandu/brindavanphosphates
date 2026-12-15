@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -16,28 +16,41 @@ const NAV_ITEMS = [
   { label: "Contact", href: "/#contact" },
 ];
 
-interface NavbarProps {
-  variant?: "hero" | "minimal";
+interface NavbarBarProps {
+  variant: "hero" | "minimal";
+  floating?: boolean;
+  pathname: string;
+  mobileOpen: boolean;
+  onToggleMobile: () => void;
+  onCloseMobile: () => void;
 }
 
-export function Navbar({ variant = "hero" }: NavbarProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const pathname = usePathname();
+function NavbarBar({
+  variant,
+  floating = false,
+  pathname,
+  mobileOpen,
+  onToggleMobile,
+  onCloseMobile,
+}: NavbarBarProps) {
   const isMinimal = variant === "minimal";
 
+  const navSurfaceClass = floating
+    ? "border border-border-subtle/90 bg-white/92 backdrop-blur-md shadow-[0_12px_34px_rgba(10,60,68,0.12)]"
+    : isMinimal
+      ? "border border-border-subtle bg-navbar shadow-none"
+      : "bg-navbar shadow-[var(--shadow-navbar)]";
+
   return (
-    <header className="relative z-30 w-full px-3 pt-3 sm:px-[17px] sm:pt-[17px]">
+    <>
       <nav
-        aria-label="Primary navigation"
-        className={`flex h-[58px] w-full items-center justify-between rounded-[12px] bg-navbar pl-4 pr-[5px] sm:pl-5 ${
-          isMinimal
-            ? "border border-border-subtle shadow-none"
-            : "shadow-[var(--shadow-navbar)]"
-        }`}
+        aria-label={floating ? "Floating navigation" : "Primary navigation"}
+        className={`flex h-[58px] w-full items-center justify-between rounded-[12px] pl-4 pr-[5px] sm:pl-5 ${navSurfaceClass}`}
       >
         {/* Left Brand Mark from public/bripha.svg (pr balances right CTA width so navlinks stay centered) */}
         <Link
           href="/"
+          onClick={onCloseMobile}
           className="flex shrink-0 items-center rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring)] lg:pr-[26px]"
         >
           <Image
@@ -45,7 +58,7 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
             alt="BRIPHA"
             width={105}
             height={17}
-            priority
+            priority={!floating}
             className="h-[19px] w-auto sm:h-[21px]"
           />
         </Link>
@@ -85,10 +98,10 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
 
           <button
             type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
+            onClick={onToggleMobile}
             aria-expanded={mobileOpen}
             aria-label="Toggle navigation menu"
-            className="mr-1 flex h-[40px] w-[40px] items-center justify-center rounded-[8px] border border-border-subtle text-heading transition-colors hover:bg-surface-subtle lg:hidden"
+            className="mr-1 flex h-[40px] w-[40px] cursor-pointer items-center justify-center rounded-[8px] border border-border-subtle text-heading transition-colors hover:bg-surface-subtle lg:hidden"
           >
             <svg
               width="18"
@@ -120,10 +133,10 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div
-          className={`mt-2 rounded-[12px] border border-border-subtle bg-navbar p-4 lg:hidden ${
-            isMinimal
-              ? "shadow-[0_2px_8px_rgba(10,60,68,0.04)]"
-              : "shadow-[var(--shadow-navbar)]"
+          className={`mt-2 rounded-[12px] border border-border-subtle bg-white/98 p-4 backdrop-blur-md lg:hidden ${
+            floating || !isMinimal
+              ? "shadow-[0_14px_34px_rgba(10,60,68,0.12)]"
+              : "shadow-[0_2px_8px_rgba(10,60,68,0.04)]"
           }`}
         >
           <ul className="flex flex-col gap-1.5">
@@ -136,7 +149,7 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    onClick={() => setMobileOpen(false)}
+                    onClick={onCloseMobile}
                     className={`block rounded-[8px] px-3 py-2 text-[15px] transition-colors ${
                       isActive
                         ? "bg-teal-50 font-medium text-brand"
@@ -150,10 +163,106 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
             })}
           </ul>
           <div className="mt-3 border-t border-border-subtle pt-3 sm:hidden">
-            <CtaButton href="/#contact" label="Partner With Us" variant="primary" />
+            <CtaButton
+              href="/#contact"
+              label="Partner With Us"
+              variant="primary"
+            />
           </div>
         </div>
       )}
-    </header>
+    </>
+  );
+}
+
+interface NavbarProps {
+  variant?: "hero" | "minimal";
+}
+
+export function Navbar({ variant = "hero" }: NavbarProps) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [floatingVisible, setFloatingVisible] = useState(false);
+  const [floatingMobileOpen, setFloatingMobileOpen] = useState(false);
+  const pathname = usePathname();
+  const floatingMobileOpenRef = useRef(floatingMobileOpen);
+
+  useEffect(() => {
+    floatingMobileOpenRef.current = floatingMobileOpen;
+  }, [floatingMobileOpen]);
+
+  useEffect(() => {
+    let lastY = Math.max(0, window.scrollY);
+    let accumDelta = 0;
+
+    const handleScroll = () => {
+      const currentY = Math.max(0, window.scrollY);
+      const step = currentY - lastY;
+      lastY = currentY;
+
+      if (currentY <= 105) {
+        accumDelta = 0;
+        setFloatingVisible(false);
+        setFloatingMobileOpen(false);
+        return;
+      }
+
+      if ((step > 0 && accumDelta < 0) || (step < 0 && accumDelta > 0)) {
+        accumDelta = 0;
+      }
+      accumDelta += step;
+
+      if (accumDelta <= -8) {
+        setFloatingVisible(true);
+        accumDelta = 0;
+      } else if (accumDelta >= 12) {
+        if (!floatingMobileOpenRef.current) {
+          setFloatingVisible(false);
+        }
+        accumDelta = 0;
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return (
+    <>
+      {/* In-flow Top Navbar */}
+      <header className="relative z-30 w-full px-3 pt-3 sm:px-[17px] sm:pt-[17px]">
+        <NavbarBar
+          variant={variant}
+          pathname={pathname}
+          mobileOpen={mobileOpen}
+          onToggleMobile={() => setMobileOpen((prev) => !prev)}
+          onCloseMobile={() => setMobileOpen(false)}
+        />
+      </header>
+
+      {/* Scroll-Up Floating Navbar */}
+      <div
+        aria-hidden={!floatingVisible}
+        className={`pointer-events-none fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out ${
+          floatingVisible
+            ? "visible translate-y-0 opacity-100"
+            : "invisible -translate-y-4 opacity-0"
+        }`}
+      >
+        <div
+          className={`mx-auto w-full max-w-[1440px] px-4 pt-3 sm:px-8 sm:pt-3.5 lg:px-[36px] ${
+            floatingVisible ? "pointer-events-auto" : "pointer-events-none"
+          }`}
+        >
+          <NavbarBar
+            variant={variant}
+            floating
+            pathname={pathname}
+            mobileOpen={floatingMobileOpen}
+            onToggleMobile={() => setFloatingMobileOpen((prev) => !prev)}
+            onCloseMobile={() => setFloatingMobileOpen(false)}
+          />
+        </div>
+      </div>
+    </>
   );
 }
