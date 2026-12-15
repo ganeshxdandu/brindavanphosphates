@@ -6,6 +6,7 @@ import { CatalogueBrowser } from "@/components/CatalogueBrowser";
 import { Partnerships } from "@/components/Partnerships";
 import { Quality } from "@/components/Quality";
 import { GroupExpertise } from "@/components/GroupExpertise";
+import { FacilityGallery } from "@/components/FacilityGallery";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <Partnerships />
       <Quality />
       <GroupExpertise />
+      <FacilityGallery />
     </main>
   );
 }

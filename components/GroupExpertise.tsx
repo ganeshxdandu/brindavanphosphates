@@ -236,14 +236,16 @@ export function GroupExpertise() {
                     id="group-expertise-heading"
                     className="font-sans text-[30px] font-medium leading-[1.15] tracking-[-0.03em] text-heading sm:text-[38px] lg:text-[42px]"
                 >
-                    Built On <span className="text-brand">Decades</span> Of
-                    Industrial Expertise.
+                    Over <span className="text-brand">Three Decades</span> of{" "}
+                    <br className="hidden sm:block" />
+                    Manufacturing Expertise
                 </h2>
 
-                <p className="mt-3.5 max-w-[660px] font-sans text-[15px] font-normal leading-[1.55] tracking-[-0.01em] text-muted sm:mx-auto sm:text-[17px] lg:text-[20px]">
-                    Backed by the Brindavan–Kamadhenu Group, BRIPHA draws on
-                    over three decades of manufacturing experience, diversified
-                    industrial expertise and established business relationships.
+                <p className="mt-3.5 max-w-[680px] text-balance font-sans text-[15px] font-normal leading-[1.55] tracking-[-0.01em] text-muted sm:mx-auto sm:text-[17px] lg:text-[20px]">
+                    Brindavan Phosphates Pharma is part of the
+                    Kamadhenu&ndash;Brindavan Group, a diversified manufacturer
+                    with expertise across animal nutrition, pharmaceuticals,
+                    bio-fertilisers and plastics.
                 </p>
             </div>
 
@@ -442,14 +444,14 @@ export function GroupExpertise() {
                             </div>
 
                             <div className="flex flex-col items-center justify-center gap-2.5 p-3 text-center">
-                                <Pill
+                                <Plant
                                     size={28}
                                     weight="light"
                                     className="text-white/90"
                                     aria-hidden="true"
                                 />
-                                <span className="font-sans text-[12.5px] font-normal text-white/90 sm:text-[13px]">
-                                    Pharmaceuticals
+                                <span className="font-sans text-[12.5px] leading-[1.3] font-normal text-white/90 sm:text-[13px]">
+                                    Biofertilizers &amp; Biopesticides
                                 </span>
                             </div>
 
@@ -461,14 +463,14 @@ export function GroupExpertise() {
                             </div>
 
                             <div className="flex flex-col items-center justify-center gap-2.5 p-3 text-center">
-                                <Plant
+                                <Pill
                                     size={28}
                                     weight="light"
                                     className="text-white/90"
                                     aria-hidden="true"
                                 />
-                                <span className="font-sans text-[12.5px] leading-[1.3] font-normal text-white/90 sm:text-[13px]">
-                                    Biofertilizers &amp; Biopesticides
+                                <span className="font-sans text-[12.5px] font-normal text-white/90 sm:text-[13px]">
+                                    Pharmaceuticals
                                 </span>
                             </div>
                         </div>
