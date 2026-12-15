@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import type { MouseEvent, ReactNode } from "react";
 
 export type CtaIcon = "chevron" | "arrow-down" | "arrow-up-right" | "arrow-right";
 
@@ -13,7 +16,7 @@ interface BaseCtaProps {
 type CtaLinkProps = BaseCtaProps & {
   href: string;
   download?: string;
-  onClick?: () => void;
+  onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
   type?: never;
 };
 
@@ -107,13 +110,10 @@ function renderIcon(icon: CtaIcon): ReactNode {
 /**
  * Shared CTA button whose core styling lives in globals.css (.cta-btn).
  */
-export function CtaButton({
-  label,
-  variant = "primary",
-  icon = "chevron",
-  className = "",
-  ...rest
-}: CtaButtonProps) {
+export function CtaButton(props: CtaButtonProps) {
+  const { label, variant = "primary", icon = "chevron", className = "" } =
+    props;
+  const pathname = usePathname();
   const variantClass =
     variant === "inverse" ? "cta-btn--inverse" : "cta-btn--primary";
 
@@ -126,13 +126,13 @@ export function CtaButton({
     </>
   );
 
-  if ("href" in rest && rest.href) {
-    if (rest.download !== undefined) {
+  if (props.href !== undefined) {
+    if (props.download !== undefined) {
       return (
         <a
-          href={rest.href}
-          download={rest.download}
-          onClick={rest.onClick}
+          href={props.href}
+          download={props.download}
+          onClick={props.onClick}
           className={classes}
         >
           {content}
@@ -140,8 +140,24 @@ export function CtaButton({
       );
     }
 
+    const handleLinkClick = (event: MouseEvent<HTMLAnchorElement>) => {
+      props.onClick?.(event);
+      if (event.defaultPrevented) return;
+
+      const href = props.href;
+      if (href.startsWith("#") || (pathname === "/" && href.startsWith("/#"))) {
+        const targetId = href.startsWith("#") ? href.slice(1) : href.slice(2);
+        const target = document.getElementById(targetId);
+        if (target) {
+          event.preventDefault();
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          window.history.replaceState(null, "", `/#${targetId}`);
+        }
+      }
+    };
+
     return (
-      <Link href={rest.href} onClick={rest.onClick} className={classes}>
+      <Link href={props.href} onClick={handleLinkClick} className={classes}>
         {content}
       </Link>
     );
@@ -149,8 +165,8 @@ export function CtaButton({
 
   return (
     <button
-      type={rest.type ?? "button"}
-      onClick={rest.onClick}
+      type={props.type ?? "button"}
+      onClick={props.onClick}
       className={`${classes} cursor-pointer`}
     >
       {content}

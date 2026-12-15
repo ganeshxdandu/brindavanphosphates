@@ -35,6 +35,31 @@ function NavbarBar({
 }: NavbarBarProps) {
   const isMinimal = variant === "minimal";
 
+  const handleNavClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    onCloseMobile();
+    if (pathname !== "/") return;
+
+    if (href === "/") {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.history.replaceState(null, "", "/");
+      return;
+    }
+
+    if (href.startsWith("/#")) {
+      const targetId = href.slice(2);
+      const target = document.getElementById(targetId);
+      if (target) {
+        event.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        window.history.replaceState(null, "", `/#${targetId}`);
+      }
+    }
+  };
+
   const navSurfaceClass = floating
     ? "border border-border-subtle/90 bg-white/92 backdrop-blur-md shadow-[0_12px_34px_rgba(10,60,68,0.12)]"
     : isMinimal
@@ -74,6 +99,7 @@ function NavbarBar({
               <li key={item.label}>
                 <Link
                   href={item.href}
+                  onClick={(event) => handleNavClick(event, item.href)}
                   className={`text-[14px] tracking-tight transition-colors ${
                     isActive
                       ? "font-medium text-brand"
@@ -93,6 +119,7 @@ function NavbarBar({
             href="/#contact"
             label="Partner With Us"
             variant="primary"
+            onClick={onCloseMobile}
             className="hidden sm:inline-flex"
           />
 
@@ -149,7 +176,7 @@ function NavbarBar({
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    onClick={onCloseMobile}
+                    onClick={(event) => handleNavClick(event, item.href)}
                     className={`block rounded-[8px] px-3 py-2 text-[15px] transition-colors ${
                       isActive
                         ? "bg-teal-50 font-medium text-brand"
@@ -167,6 +194,7 @@ function NavbarBar({
               href="/#contact"
               label="Partner With Us"
               variant="primary"
+              onClick={onCloseMobile}
             />
           </div>
         </div>

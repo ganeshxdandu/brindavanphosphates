@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { calSans, playfairDisplay } from "./fonts";
 import { EnquiryProvider } from "@/components/EnquiryProvider";
 import { Footer } from "@/components/Footer";
+import { LenisProvider } from "@/components/LenisProvider";
+import { ScrollManager } from "@/components/ScrollManager";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,10 +20,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${calSans.variable} ${playfairDisplay.variable} min-h-full antialiased`}
     >
       <body className="min-h-full bg-page font-sans text-body">
-        <EnquiryProvider>
-          {children}
-          <Footer />
-        </EnquiryProvider>
+        <LenisProvider>
+          <EnquiryProvider>
+            <Suspense fallback={null}>
+              <ScrollManager />
+            </Suspense>
+            {children}
+            <Footer />
+          </EnquiryProvider>
+        </LenisProvider>
       </body>
     </html>
   );
