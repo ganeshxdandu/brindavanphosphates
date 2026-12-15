@@ -177,7 +177,7 @@ export function CatalogueBrowser({ mode }: CatalogueBrowserProps) {
           Our Product <span className="text-brand">Portfolio</span>
         </h2>
 
-        <p className="max-w-[420px] font-sans tracking-tight text-[20px] font-normal leading-[1.5] text-muted sm:text-[18px]">
+        <p className="max-w-[640px] text-balance font-sans tracking-tight text-[15px] font-normal leading-[1.5] text-muted sm:text-[17px] lg:text-[20px]">
           A wide range of pharmaceutical formulations across tablets, capsules,
           liquid orals and semi-solid preparations.
         </p>

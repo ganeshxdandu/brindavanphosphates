@@ -4,6 +4,8 @@ import { AboutBripha } from "@/components/AboutBripha";
 import { Capabilities } from "@/components/Capabilities";
 import { CatalogueBrowser } from "@/components/CatalogueBrowser";
 import { Partnerships } from "@/components/Partnerships";
+import { Quality } from "@/components/Quality";
+import { GroupExpertise } from "@/components/GroupExpertise";
 
 export default function Home() {
   return (
@@ -14,6 +16,8 @@ export default function Home() {
       <Capabilities />
       <CatalogueBrowser mode="preview" />
       <Partnerships />
+      <Quality />
+      <GroupExpertise />
     </main>
   );
 }

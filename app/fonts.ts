@@ -1,3 +1,4 @@
+import { Playfair_Display } from "next/font/google";
 import localFont from "next/font/local";
 
 /**
@@ -11,4 +12,11 @@ export const calSans = localFont({
   weight: "400 700",
   display: "swap",
   fallback: ["system-ui", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+});
+
+export const playfairDisplay = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair",
+  weight: ["400", "500", "600"],
+  display: "swap",
 });

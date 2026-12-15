@@ -70,6 +70,7 @@
 @theme inline {
   /* Fonts */
   --font-sans: var(--font-cal-sans), system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, Cambria, "Times New Roman", serif;
   --default-font-variation-settings: "GEOM" 50;
 
   /* Brand & Scale Colors */

@@ -299,7 +299,7 @@ export function Capabilities() {
             </span>
           </h2>
 
-          <p className="relative mt-4 max-w-[420px] font-sans text-[20px] tracking-tight font-normal leading-[1.5] text-muted sm:text-[15px]">
+          <p className="relative mt-4 max-w-[540px] font-sans text-[15px] tracking-tight font-normal leading-[1.5] text-muted sm:text-[17px] lg:text-[20px]">
             Dedicated manufacturing lines spanning solid, semisolid, and liquid
             oral formulations.
           </p>

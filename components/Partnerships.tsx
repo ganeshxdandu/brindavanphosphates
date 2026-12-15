@@ -91,8 +91,8 @@ const PARTNERSHIP_MODELS: PartnershipModel[] = [
     title: "New Product Development & Manufacturing Collaborations",
     displayTitle: (
       <>
-        New Product Development &amp;
-        <br />
+        New Product Development &amp;{" "}
+        <br className="hidden sm:block" />
         Manufacturing Collaborations
       </>
     ),
@@ -215,7 +215,7 @@ export function Partnerships() {
                   <h3 className="max-w-[560px] font-sans text-[20px] font-medium leading-[1.2] tracking-[-0.025em] text-heading sm:text-[24px] lg:text-[26px]">
                     {model.displayTitle ?? model.title}
                   </h3>
-                  <p className="mt-2 max-w-[440px] font-sans text-[20px] tracking-tight font-normal leading-[1.55] text-muted sm:text-[16px]">
+                  <p className="mt-2 max-w-[520px] font-sans text-[14.5px] tracking-tight font-normal leading-[1.55] text-muted sm:text-[16px] lg:text-[20px]">
                     {model.description}
                   </p>
                 </div>
