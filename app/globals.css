@@ -1,26 +1,322 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ==========================================================================
+     BRIPHA DESIGN TOKENS — Cohesive Pharmaceutical Teal System (#12616D)
+     ========================================================================== */
+
+  /* 1. Brand Teal Scale */
+  --teal-50: #f0f7f8;
+  --teal-100: #dcecef;
+  --teal-200: #b9d8dd;
+  --teal-300: #87bdc5;
+  --teal-400: #2a8fa0;
+  --teal-500: #187786;
+  --teal-600: #12616d; /* Primary Brand Teal */
+  --teal-700: #0e4f59;
+  --teal-800: #0a3c44;
+  --teal-900: #07292f;
+
+  /* 2. Backgrounds */
+  --bg-page: #ffffff;
+  --bg-subtle: #f4f8f9;
+  --bg-muted: #e9f1f3;
+  --bg-hero: #12616d;
+  --bg-hero-glow: #1b8192;
+  --bg-hero-deep: #0f545f;
+  --bg-grid-line: rgba(255, 255, 255, 0.065);
+
+  /* 3. Cards & Elevated Surfaces */
+  --surface-card: #ffffff;
+  --surface-card-tinted: #ebf3f4;
+  --surface-card-hover: #e1eef0;
+  --surface-navbar: #ffffff;
+  --surface-pill: #ffffff;
+
+  /* 4. Typography — Light Surfaces */
+  --text-heading: #0a3c44;
+  --text-body: #344f54;
+  --text-muted: #5d7277;
+  --text-eyebrow: #9bbbc1;
+  --text-statement-muted: #7ea8af;
+  --text-brand: #12616d;
+
+  /* 5. Typography — Dark / Teal Surfaces */
+  --text-on-dark-heading: #ffffff;
+  --text-on-dark-body: rgba(255, 255, 255, 0.88);
+  --text-on-dark-muted: rgba(255, 255, 255, 0.78);
+
+  /* 6. Interactive & CTA Tokens */
+  --cta-primary-bg: #12616d;
+  --cta-primary-bg-hover: #0e4f59;
+  --cta-primary-fg: #ffffff;
+  --cta-inverse-bg: #ffffff;
+  --cta-inverse-bg-hover: #f0f7f8;
+  --cta-inverse-fg: #12616d;
+  --focus-ring: #2a8fa0;
+
+  /* 7. Borders, Accents & Shadows */
+  --border-subtle: #dce6e8;
+  --border-strong: #b6cdd1;
+  --border-on-dark: rgba(255, 255, 255, 0.16);
+  --accent-crimson: #c8232c;
+
+  --shadow-navbar: 0 6px 24px rgba(7, 41, 47, 0.12);
+  --shadow-cta: 0 10px 28px rgba(7, 41, 47, 0.2);
+  --shadow-badge: 0 8px 24px rgba(7, 41, 47, 0.18);
+  --shadow-card: 0 4px 20px rgba(10, 60, 68, 0.06);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Fonts */
+  --font-sans: var(--font-cal-sans), system-ui, sans-serif;
+  --default-font-variation-settings: "GEOM" 50;
+
+  /* Brand & Scale Colors */
+  --color-teal-50: var(--teal-50);
+  --color-teal-100: var(--teal-100);
+  --color-teal-200: var(--teal-200);
+  --color-teal-300: var(--teal-300);
+  --color-teal-400: var(--teal-400);
+  --color-teal-500: var(--teal-500);
+  --color-teal-600: var(--teal-600);
+  --color-teal-700: var(--teal-700);
+  --color-teal-800: var(--teal-800);
+  --color-teal-900: var(--teal-900);
+
+  --color-brand: var(--teal-600);
+  --color-brand-hover: var(--teal-700);
+  --color-brand-deep: var(--teal-800);
+  --color-accent-crimson: var(--accent-crimson);
+
+  /* Semantic Surface & Background Colors */
+  --color-page: var(--bg-page);
+  --color-surface-subtle: var(--bg-subtle);
+  --color-surface-muted: var(--bg-muted);
+  --color-hero: var(--bg-hero);
+  --color-card: var(--surface-card);
+  --color-card-tinted: var(--surface-card-tinted);
+  --color-card-hover: var(--surface-card-hover);
+  --color-navbar: var(--surface-navbar);
+  --color-pill: var(--surface-pill);
+
+  /* Semantic Text Colors */
+  --color-heading: var(--text-heading);
+  --color-body: var(--text-body);
+  --color-muted: var(--text-muted);
+  --color-eyebrow: var(--text-eyebrow);
+  --color-statement-muted: var(--text-statement-muted);
+  --color-on-dark-heading: var(--text-on-dark-heading);
+  --color-on-dark-body: var(--text-on-dark-body);
+  --color-on-dark-muted: var(--text-on-dark-muted);
+
+  /* Semantic Border Colors */
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-border-on-dark: var(--border-on-dark);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: var(--bg-page);
+    color: var(--text-body);
+    font-family: var(--font-cal-sans), system-ui, sans-serif;
+    font-optical-sizing: auto;
+    font-variation-settings: "GEOM" 50;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-body);
+    font-family: var(--font-cal-sans), system-ui, sans-serif;
+    font-optical-sizing: auto;
+    font-variation-settings: "GEOM" 50;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.hero-grid-surface {
+  background-color: var(--bg-hero);
+  background-image:
+    linear-gradient(to right, var(--bg-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bg-grid-line) 1px, transparent 1px),
+    radial-gradient(
+      ellipse 56% 62% at 68% 48%,
+      var(--bg-hero-glow) 0%,
+      var(--bg-hero) 64%,
+      var(--bg-hero-deep) 100%
+    );
+  background-size: 42px 42px, 42px 42px, 100% 100%;
+  background-position: 0 0, 0 0, 0 0;
+}
+
+@layer components {
+  .cta-btn {
+    display: inline-flex;
+    width: fit-content;
+    max-width: 100%;
+    height: 48px;
+    min-height: 48px;
+    align-items: center;
+    gap: 16px;
+    border-radius: 6px;
+    padding: 0 8px 0 12px;
+    font-family: var(--font-cal-sans), system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @media (max-width: 390px) {
+    .cta-btn {
+      white-space: normal;
+      text-align: left;
+      height: auto;
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+  }
+
+  .cta-btn:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .cta-btn--primary {
+    background-color: var(--cta-primary-bg);
+    color: var(--cta-primary-fg);
+  }
+
+  .cta-btn--primary:hover {
+    background-color: var(--cta-primary-bg-hover);
+  }
+
+  .cta-btn--inverse {
+    background-color: var(--cta-inverse-bg);
+    color: var(--cta-inverse-fg);
+    box-shadow: var(--shadow-cta);
+  }
+
+  .cta-btn--inverse:hover {
+    background-color: var(--cta-inverse-bg-hover);
+  }
+
+  .cta-btn--inverse:focus-visible {
+    outline-color: #ffffff;
+  }
+
+  .cta-btn__icon {
+    display: flex;
+    height: 36px;
+    width: 36px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+  }
+
+  .cta-btn--primary .cta-btn__icon {
+    background-color: var(--surface-card);
+    color: var(--teal-600);
+  }
+
+  .cta-btn--inverse .cta-btn__icon {
+    background-color: var(--cta-primary-bg);
+    color: var(--cta-primary-fg);
+  }
+
+  .logo-strip-mask {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000000 22%,
+      #000000 78%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000000 22%,
+      #000000 78%,
+      transparent 100%
+    );
+  }
+
+  @media (min-width: 640px) {
+    .logo-strip-mask {
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000000 14%,
+        #000000 86%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000000 14%,
+        #000000 86%,
+        transparent 100%
+      );
+    }
+  }
+
+  .logo-marquee {
+    display: flex;
+    width: max-content;
+    align-items: center;
+    will-change: transform;
+    animation: logo-marquee-scroll 36s linear infinite;
+  }
+
+  .logo-strip-mask:hover .logo-marquee {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes logo-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes capability-levitate {
+  0%,
+  100% {
+    transform: translate3d(0, 2px, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes capability-shadow {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.62;
+    transform: scale(0.9);
+  }
 }
