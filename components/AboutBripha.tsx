@@ -33,29 +33,30 @@ const PILLARS: PillarCard[] = [
 ];
 
 const REVEAL_WORDS = [
-  "is",
-  "a",
-  "pharmaceutical",
-  "contract",
+  "specialises",
+  "in",
   "manufacturing",
-  "company",
-  "built",
-  "around",
-  "scalable",
-  "infrastructure,",
-  "technical",
-  "expertise",
+  "high-quality",
+  "pharmaceutical",
+  "formulations,",
+  "including",
+  "tablets,",
+  "capsules,",
+  "liquid",
+  "orals,",
   "and",
-  "a",
-  "commitment",
-  "to",
-  "responsible",
-  "manufacturing.",
+  "semisolids",
+  "such",
+  "as",
+  "ointments,",
+  "gels,",
+  "and",
+  "creams.",
 ];
 
 const INITIAL_WORD_OPACITY = 0.42;
 const WORD_WINDOW = 0.26;
-const MOBILE_BREAK_AFTER = new Set([2, 4, 7, 9, 11, 15]);
+const MOBILE_BREAK_AFTER = new Set([2, 4, 7, 11, 15]);
 
 export function AboutBripha() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -194,7 +195,7 @@ export function AboutBripha() {
         className="px-4 py-10 sm:sticky sm:flex sm:min-h-screen sm:flex-col sm:justify-center sm:px-8 sm:py-10 lg:px-[36px] lg:py-8"
       >
         {/* On mobile (< sm), pin the statement block at top while words fill before cards rise into place */}
-        <div ref={mobileRunwayRef} className="max-sm:min-h-[115vh] sm:contents">
+        <div ref={mobileRunwayRef} className="max-sm:min-h-[125vh] sm:contents">
           <div
             ref={mobileStickyRef}
             className="max-sm:sticky max-sm:top-0 max-sm:z-20 max-sm:bg-page max-sm:pt-8 max-sm:pb-6 sm:contents"
@@ -205,9 +206,10 @@ export function AboutBripha() {
 
             <h2
               id="about-bripha-heading"
-              className="mt-5 max-w-[1060px] font-sans text-[23px] font-normal leading-[1.18] tracking-[-0.03em] text-brand min-[360px]:text-[25px] min-[375px]:text-[26px] min-[400px]:text-[28px] sm:mt-6 sm:text-[38px] sm:leading-[1.14] lg:text-[48px] xl:text-[54px]"
+              className="mt-4 max-w-[1180px] font-sans text-[22px] font-normal leading-[1.22] tracking-[-0.01em] text-brand min-[375px]:text-[23px] min-[400px]:text-[24.5px] min-[430px]:text-[26px] sm:mt-6 sm:text-[36px] sm:leading-[1.2] sm:tracking-[-0.015em] lg:text-[44px] xl:text-[50px]"
             >
-              <span>BRIPHA</span>{" "}
+              <span>Brindavan Phosphates Pharma</span>
+              <br className="sm:hidden" />{" "}
               {REVEAL_WORDS.map((word, index) => (
                 <span key={`${word}-${index}`}>
                   <span
@@ -237,7 +239,7 @@ export function AboutBripha() {
                 <Icon size={20} weight="fill" aria-hidden="true" />
               </div>
 
-              <h3 className="mt-8 font-sans text-[20px] font-medium leading-[1.26] tracking-[-0.03em] text-heading max-sm:max-w-[280px] min-[375px]:text-[22px] sm:mt-10 sm:text-[22px] lg:text-[23px] xl:text-[22px] xl:leading-[1.24] xl:tracking-[-0.045em] min-[1360px]:text-[24px]">
+              <h3 className="mt-8 font-sans text-[17px] font-medium leading-[1.26] tracking-[-0.03em] text-heading max-sm:max-w-[235px] min-[375px]:text-[18px] sm:mt-10 sm:text-[21px] lg:text-[23px] xl:text-[22px] xl:leading-[1.24] xl:tracking-[-0.045em] min-[1360px]:text-[24px]">
                 {title}
               </h3>
             </article>
