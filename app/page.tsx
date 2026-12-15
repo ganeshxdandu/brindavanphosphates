@@ -2,6 +2,7 @@ import { Hero } from "@/components/Hero";
 import { GroupLogoStrip } from "@/components/GroupLogoStrip";
 import { AboutBripha } from "@/components/AboutBripha";
 import { Capabilities } from "@/components/Capabilities";
+import { CatalogueBrowser } from "@/components/CatalogueBrowser";
 
 export default function Home() {
   return (
@@ -10,6 +11,7 @@ export default function Home() {
       <GroupLogoStrip />
       <AboutBripha />
       <Capabilities />
+      <CatalogueBrowser mode="preview" />
     </main>
   );
 }
