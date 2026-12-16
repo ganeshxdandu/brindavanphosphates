@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { CheckCircle, X } from "@phosphor-icons/react";
 import type { Formulation } from "@/data/catalogue";
 import { submitEnquiry } from "@/lib/submitEnquiry";
+import { isRecaptchaEnabled, RecaptchaV2 } from "./RecaptchaV2";
 
 interface EnquiryModalProps {
   isOpen: boolean;
@@ -52,6 +53,8 @@ function EnquiryModalBody({
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
+  const [recaptchaResetCount, setRecaptchaResetCount] = useState(0);
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
@@ -82,6 +85,11 @@ function EnquiryModalBody({
     event.preventDefault();
     if (submitting) return;
 
+    if (isRecaptchaEnabled && !recaptchaToken) {
+      setSubmitError("Please complete the reCAPTCHA verification below.");
+      return;
+    }
+
     setSubmitting(true);
     setSubmitError(null);
 
@@ -97,6 +105,7 @@ function EnquiryModalBody({
       selectedFormulations: selectedItems.map(
         (item) => `${item.composition} (${item.form} — ${item.category})`,
       ),
+      recaptchaToken,
     });
 
     setSubmitting(false);
@@ -105,6 +114,8 @@ function EnquiryModalBody({
       setSubmitted(true);
     } else {
       setSubmitError(result.error);
+      setRecaptchaToken(null);
+      setRecaptchaResetCount((prev) => prev + 1);
     }
   };
 
@@ -338,6 +349,15 @@ function EnquiryModalBody({
                 className="w-full resize-y rounded-[8px] border border-border-subtle bg-surface-subtle/50 p-3.5 font-sans text-[13.5px] leading-[1.5] text-heading focus:border-brand focus:bg-page focus:outline-none"
               />
             </div>
+
+            <RecaptchaV2
+              resetTrigger={recaptchaResetCount}
+              onTokenChange={(token) => {
+                setRecaptchaToken(token);
+                if (token) setSubmitError(null);
+              }}
+              className="mt-5"
+            />
 
             {submitError && (
               <p

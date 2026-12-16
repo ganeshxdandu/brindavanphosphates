@@ -10,6 +10,7 @@ export interface EnquirySubmissionPayload {
   notes: string;
   source: "Homepage Enquiry Section" | "Catalogue Enquiry Modal";
   selectedFormulations?: string[];
+  recaptchaToken?: string | null;
 }
 
 export type SubmitEnquiryResult =
@@ -39,6 +40,9 @@ export async function submitEnquiry(
         requirementsNotes: payload.notes,
         selectedFormulations: payload.selectedFormulations?.join("\n"),
         source: payload.source,
+        ...(payload.recaptchaToken
+          ? { "g-recaptcha-response": payload.recaptchaToken }
+          : {}),
         _replyto: payload.workEmail,
         _subject: `BRIPHA Enquiry — ${payload.requirement} (${payload.companyName})`,
       }),

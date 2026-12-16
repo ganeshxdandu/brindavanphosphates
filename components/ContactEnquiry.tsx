@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { CheckCircle } from "@phosphor-icons/react";
 import { submitEnquiry } from "@/lib/submitEnquiry";
+import { isRecaptchaEnabled, RecaptchaV2 } from "./RecaptchaV2";
 import { TealMeshBackground, type MeshBlobConfig } from "./TealMeshBackground";
 
 const CONTACT_MESH_BLOBS: MeshBlobConfig[] = [
@@ -129,6 +130,8 @@ export function ContactEnquiry() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
+  const [recaptchaResetCount, setRecaptchaResetCount] = useState(0);
 
   const updateField = <K extends keyof FormState>(field: K, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -138,12 +141,18 @@ export function ContactEnquiry() {
     event.preventDefault();
     if (submitting) return;
 
+    if (isRecaptchaEnabled && !recaptchaToken) {
+      setSubmitError("Please complete the reCAPTCHA verification below.");
+      return;
+    }
+
     setSubmitting(true);
     setSubmitError(null);
 
     const result = await submitEnquiry({
       ...form,
       source: "Homepage Enquiry Section",
+      recaptchaToken,
     });
 
     setSubmitting(false);
@@ -152,6 +161,8 @@ export function ContactEnquiry() {
       setSubmitted(true);
     } else {
       setSubmitError(result.error);
+      setRecaptchaToken(null);
+      setRecaptchaResetCount((prev) => prev + 1);
     }
   };
 
@@ -159,6 +170,8 @@ export function ContactEnquiry() {
     setForm(INITIAL_FORM_STATE);
     setSubmitError(null);
     setSubmitted(false);
+    setRecaptchaToken(null);
+    setRecaptchaResetCount((prev) => prev + 1);
   };
 
   return (
@@ -282,6 +295,15 @@ export function ContactEnquiry() {
                     className="min-h-[150px] w-full resize-y rounded-[7px] border border-[#e3eaec] bg-[#f2f5f6] p-3.5 font-sans text-[13.5px] leading-[1.5] text-heading transition-colors focus:border-brand focus:bg-white focus:outline-none sm:min-h-[172px]"
                   />
                 </div>
+
+                <RecaptchaV2
+                  resetTrigger={recaptchaResetCount}
+                  onTokenChange={(token) => {
+                    setRecaptchaToken(token);
+                    if (token) setSubmitError(null);
+                  }}
+                  className="mt-5"
+                />
 
                 {submitError && (
                   <p
