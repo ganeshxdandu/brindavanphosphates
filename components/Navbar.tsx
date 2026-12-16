@@ -4,6 +4,9 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLenis } from "lenis/react";
+import { scrollPageToTop, scrollToSectionId } from "@/lib/scrollTo";
+import { BriphaLogoLight } from "./BriphaLogo";
 import { CtaButton } from "./CtaButton";
 
 const NAV_ITEMS = [
@@ -34,6 +37,8 @@ function NavbarBar({
   onCloseMobile,
 }: NavbarBarProps) {
   const isMinimal = variant === "minimal";
+  const isHeroTransparent = variant === "hero" && !floating;
+  const lenis = useLenis();
 
   const handleNavClick = (
     event: React.MouseEvent<HTMLAnchorElement>,
@@ -44,17 +49,15 @@ function NavbarBar({
 
     if (href === "/") {
       event.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      scrollPageToTop(lenis);
       window.history.replaceState(null, "", "/");
       return;
     }
 
     if (href.startsWith("/#")) {
       const targetId = href.slice(2);
-      const target = document.getElementById(targetId);
-      if (target) {
+      if (scrollToSectionId(lenis, targetId)) {
         event.preventDefault();
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
         window.history.replaceState(null, "", `/#${targetId}`);
       }
     }
@@ -64,28 +67,38 @@ function NavbarBar({
     ? "border border-border-subtle/90 bg-white/92 backdrop-blur-md shadow-[0_12px_34px_rgba(10,60,68,0.12)]"
     : isMinimal
       ? "border border-border-subtle bg-navbar shadow-none"
-      : "bg-navbar shadow-[var(--shadow-navbar)]";
+      : "bg-transparent shadow-none";
 
   return (
     <>
       <nav
         aria-label={floating ? "Floating navigation" : "Primary navigation"}
-        className={`flex h-[58px] w-full items-center justify-between rounded-[12px] pl-4 pr-[5px] sm:pl-5 ${navSurfaceClass}`}
+        className={`flex h-[64px] w-full items-center justify-between rounded-[12px] ${
+          isHeroTransparent ? "px-1 sm:px-2" : "pl-4 pr-[4px] sm:pl-5"
+        } ${navSurfaceClass}`}
       >
-        {/* Left Brand Mark from public/bripha.svg (pr balances right CTA width so navlinks stay centered) */}
+        {/* Left Brand Mark (pr balances right CTA width so navlinks stay centered) */}
         <Link
           href="/"
           onClick={onCloseMobile}
-          className="flex shrink-0 items-center rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring)] lg:pr-[26px]"
+          className={`flex shrink-0 items-center rounded focus-visible:outline-2 focus-visible:outline-offset-4 lg:pr-[26px] ${
+            isHeroTransparent
+              ? "focus-visible:outline-white"
+              : "focus-visible:outline-[var(--focus-ring)]"
+          }`}
         >
-          <Image
-            src="/bripha.svg"
-            alt="BRIPHA"
-            width={105}
-            height={17}
-            priority={!floating}
-            className="h-[19px] w-auto sm:h-[21px]"
-          />
+          {isHeroTransparent ? (
+            <BriphaLogoLight className="h-[19px] w-auto text-white sm:h-[21px]" />
+          ) : (
+            <Image
+              src="/bripha.svg"
+              alt="BRIPHA"
+              width={105}
+              height={17}
+              priority={!floating}
+              className="h-[19px] w-auto sm:h-[21px]"
+            />
+          )}
         </Link>
 
         {/* Center Navigation Links */}
@@ -101,9 +114,13 @@ function NavbarBar({
                   href={item.href}
                   onClick={(event) => handleNavClick(event, item.href)}
                   className={`text-[14px] tracking-tight transition-colors ${
-                    isActive
-                      ? "font-medium text-brand"
-                      : "font-normal text-muted hover:text-brand"
+                    isHeroTransparent
+                      ? isActive
+                        ? "font-medium text-white"
+                        : "font-normal text-white/80 hover:text-white"
+                      : isActive
+                        ? "font-medium text-brand"
+                        : "font-normal text-muted hover:text-brand"
                   }`}
                 >
                   {item.label}
@@ -118,7 +135,7 @@ function NavbarBar({
           <CtaButton
             href="/#contact"
             label="Partner With Us"
-            variant="primary"
+            variant={isHeroTransparent ? "outline-light" : "primary"}
             onClick={onCloseMobile}
             className="hidden sm:inline-flex"
           />
@@ -128,7 +145,11 @@ function NavbarBar({
             onClick={onToggleMobile}
             aria-expanded={mobileOpen}
             aria-label="Toggle navigation menu"
-            className="mr-1 flex h-[40px] w-[40px] cursor-pointer items-center justify-center rounded-[8px] border border-border-subtle text-heading transition-colors hover:bg-surface-subtle lg:hidden"
+            className={`mr-1 flex h-[40px] w-[40px] cursor-pointer items-center justify-center rounded-[8px] border transition-colors lg:hidden ${
+              isHeroTransparent
+                ? "border-white/35 bg-white/10 text-white hover:bg-white/20"
+                : "border-border-subtle text-heading hover:bg-surface-subtle"
+            }`}
           >
             <svg
               width="18"

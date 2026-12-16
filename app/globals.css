@@ -157,12 +157,12 @@
     display: inline-flex;
     width: fit-content;
     max-width: 100%;
-    height: 48px;
-    min-height: 48px;
+    height: 56px;
+    min-height: 56px;
     align-items: center;
     gap: 16px;
     border-radius: 6px;
-    padding: 0 8px 0 12px;
+    padding: 4px 4px 4px 14px;
     font-family: var(--font-cal-sans), system-ui, sans-serif;
     font-size: 14px;
     font-weight: 500;
@@ -178,8 +178,8 @@
       white-space: normal;
       text-align: left;
       height: auto;
-      padding-top: 6px;
-      padding-bottom: 6px;
+      padding-top: 4px;
+      padding-bottom: 4px;
     }
   }
 
@@ -211,10 +211,26 @@
     outline-color: #ffffff;
   }
 
+  .cta-btn--outline-light {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    backdrop-filter: blur(4px);
+  }
+
+  .cta-btn--outline-light:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+    background-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .cta-btn--outline-light:focus-visible {
+    outline-color: #ffffff;
+  }
+
   .cta-btn__icon {
     display: flex;
-    height: 36px;
-    width: 36px;
+    height: 48px;
+    width: 48px;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
@@ -229,6 +245,11 @@
   .cta-btn--inverse .cta-btn__icon {
     background-color: var(--cta-primary-bg);
     color: var(--cta-primary-fg);
+  }
+
+  .cta-btn--outline-light .cta-btn__icon {
+    background-color: #ffffff;
+    color: var(--teal-700);
   }
 
   .logo-strip-mask {

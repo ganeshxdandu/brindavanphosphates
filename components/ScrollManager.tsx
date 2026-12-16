@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { useLenis } from "lenis/react";
+import { scrollPageToTop, scrollToSectionId } from "@/lib/scrollTo";
 
 /**
  * Ensures client-side route transitions to top-level pages (e.g. /products or
@@ -10,8 +12,14 @@ import { usePathname } from "next/navigation";
  */
 export function ScrollManager() {
   const pathname = usePathname();
+  const lenis = useLenis();
+  const lenisRef = useRef(lenis);
   const prevPathnameRef = useRef(pathname);
   const isPopStateRef = useRef(false);
+
+  useEffect(() => {
+    lenisRef.current = lenis;
+  }, [lenis]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -28,6 +36,9 @@ export function ScrollManager() {
 
     if (isPopStateRef.current) {
       isPopStateRef.current = false;
+      requestAnimationFrame(() => {
+        lenisRef.current?.reset();
+      });
       return;
     }
 
@@ -35,18 +46,15 @@ export function ScrollManager() {
     if (hash) {
       const targetId = hash.slice(1);
       requestAnimationFrame(() => {
-        document.getElementById(targetId)?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
+        scrollToSectionId(lenisRef.current, targetId);
       });
       return;
     }
 
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    scrollPageToTop(lenisRef.current, true);
     requestAnimationFrame(() => {
       if (window.scrollY > 0 && !window.location.hash) {
-        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        scrollPageToTop(lenisRef.current, true);
       }
     });
   }, [pathname]);

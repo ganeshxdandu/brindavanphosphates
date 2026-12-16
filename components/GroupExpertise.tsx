@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Cow, Pill, Plant } from "@phosphor-icons/react";
-import { BrindavanPhosphatesLogo, CauveryAquaLogo } from "./GroupLogoStrip";
+import { GroupLogo } from "./GroupLogo";
 import { TealMeshBackground, type MeshBlobConfig } from "./TealMeshBackground";
+import { GROUP_COMPANY_LOGOS } from "@/data/groupLogos";
 
 const MAP_CARD_MESH: MeshBlobConfig[] = [
     {
@@ -218,18 +219,6 @@ export function GroupExpertise() {
             aria-labelledby="group-expertise-heading"
             className="mx-auto w-full max-w-[1280px] px-4 py-14 sm:px-8 sm:py-20 lg:px-[36px] lg:py-24"
         >
-            {/* Hidden SVG color-matrix filter to tint monochrome black-alpha logo-strip SVGs into muted brand teal */}
-            <svg aria-hidden="true" className="sr-only">
-                <defs>
-                    <filter id="group-logo-teal">
-                        <feColorMatrix
-                            type="matrix"
-                            values="0 0 0 0 0.17  0 0 0 0 0.43  0 0 0 0 0.47  0 0 0 2.5 0"
-                        />
-                    </filter>
-                </defs>
-            </svg>
-
             {/* Centered Section Header (left-aligned on mobile) */}
             <div className="mx-auto max-w-[780px] text-left sm:text-center">
                 <h2
@@ -294,79 +283,26 @@ export function GroupExpertise() {
                             </div>
 
                             {/* Right 3x2 Group Company Logos */}
-                            <div className="flex flex-1 flex-col items-start justify-start lg:items-end lg:pb-32">
-                                <div className="grid w-full max-w-[490px] grid-cols-2 items-center gap-x-5 gap-y-4 pt-1 sm:grid-cols-3 lg:pt-2">
-                                    <div className="flex items-center">
-                                        <CauveryAquaLogo
-                                            fillColor="#2b6e78"
-                                            fillOpacity={0.78}
-                                            className="h-[19px] w-auto max-w-full select-none sm:h-[21px]"
-                                        />
-                                    </div>
-
-                                    <div className="flex items-center">
-                                        <Image
-                                            src="/logo-strip/%23000e29fc.svg"
-                                            alt="Kamadhenu Nutrients"
-                                            width={209}
-                                            height={28}
-                                            unoptimized
-                                            style={{
-                                                filter: "url(#group-logo-teal)",
-                                            }}
-                                            className="h-[19px] w-auto max-w-full select-none object-contain object-left sm:h-[21px]"
-                                        />
-                                    </div>
-
-                                    <div className="flex items-center">
-                                        <Image
-                                            src="/logo-strip/%23011735fd.svg"
-                                            alt="NihaPak"
-                                            width={136}
-                                            height={30}
-                                            unoptimized
-                                            style={{
-                                                filter: "url(#group-logo-teal)",
-                                            }}
-                                            className="h-[19px] w-auto max-w-full select-none object-contain object-left sm:h-[21px]"
-                                        />
-                                    </div>
-
-                                    <div className="flex items-center">
-                                        <Image
-                                            src="/logo-strip/%23001936fd.svg"
-                                            alt="V.N. Plastics"
-                                            width={160}
-                                            height={28}
-                                            unoptimized
-                                            style={{
-                                                filter: "url(#group-logo-teal)",
-                                            }}
-                                            className="h-[18px] w-auto max-w-full select-none object-contain object-left sm:h-[20px]"
-                                        />
-                                    </div>
-
-                                    <div className="flex items-center">
-                                        <Image
-                                            src="/logo-strip/%2302132efd.svg"
-                                            alt="Arizona Biotech"
-                                            width={176}
-                                            height={26}
-                                            unoptimized
-                                            style={{
-                                                filter: "url(#group-logo-teal)",
-                                            }}
-                                            className="h-[18px] w-auto max-w-full select-none object-contain object-left sm:h-[20px]"
-                                        />
-                                    </div>
-
-                                    <div className="flex items-center">
-                                        <BrindavanPhosphatesLogo
-                                            fillColor="#2b6e78"
-                                            fillOpacity={0.78}
-                                            className="h-[22px] w-auto max-w-full select-none sm:h-[24px]"
-                                        />
-                                    </div>
+                            <div className="flex flex-1 flex-col items-start justify-start lg:items-end lg:pb-36">
+                                <div className="grid w-full max-w-[520px] grid-cols-2 items-start gap-x-5 gap-y-5 pt-1 sm:grid-cols-3 lg:pt-2">
+                                    {GROUP_COMPANY_LOGOS.map((company) => (
+                                        <div
+                                            key={company.id}
+                                            className="group/logo flex flex-col items-center gap-2 text-center opacity-80 transition-opacity duration-300 ease-out hover:opacity-100 motion-reduce:transition-none"
+                                        >
+                                            <div className="flex h-[36px] items-center justify-center sm:h-[40px]">
+                                                <GroupLogo
+                                                    id={company.id}
+                                                    variant="mono"
+                                                    hoverRevealColor
+                                                    sizeContext="bento"
+                                                />
+                                            </div>
+                                            <span className="font-sans text-[10.5px] font-medium leading-[1.2] tracking-[-0.01em] text-brand/85 transition-colors duration-300 ease-out group-hover/logo:text-heading motion-reduce:transition-none sm:text-[11px]">
+                                                {company.name}
+                                            </span>
+                                        </div>
+                                    ))}
                                 </div>
                             </div>
                         </div>
@@ -396,7 +332,7 @@ export function GroupExpertise() {
                             width={243}
                             height={400}
                             unoptimized
-                            className="pointer-events-none absolute -top-5 -right-2 z-10 h-[355px] w-auto select-none sm:h-[385px]"
+                            className="pointer-events-none absolute -top-5 -right-2 z-10 h-[calc(100%+28px)] w-auto max-w-none select-none"
                         />
 
                         <h3 className="relative z-10 max-w-[220px] font-sans text-[24px] font-medium leading-[1.14] tracking-[-0.025em] text-white sm:text-[26px] lg:text-[27px]">

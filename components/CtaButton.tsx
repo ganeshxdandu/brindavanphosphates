@@ -2,13 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLenis } from "lenis/react";
 import type { MouseEvent, ReactNode } from "react";
+import { scrollToSectionId } from "@/lib/scrollTo";
 
 export type CtaIcon = "chevron" | "arrow-down" | "arrow-up-right" | "arrow-right";
 
 interface BaseCtaProps {
   label: string;
-  variant?: "primary" | "inverse";
+  variant?: "primary" | "inverse" | "outline-light";
   icon?: CtaIcon;
   className?: string;
 }
@@ -114,8 +116,13 @@ export function CtaButton(props: CtaButtonProps) {
   const { label, variant = "primary", icon = "chevron", className = "" } =
     props;
   const pathname = usePathname();
+  const lenis = useLenis();
   const variantClass =
-    variant === "inverse" ? "cta-btn--inverse" : "cta-btn--primary";
+    variant === "inverse"
+      ? "cta-btn--inverse"
+      : variant === "outline-light"
+        ? "cta-btn--outline-light"
+        : "cta-btn--primary";
 
   const classes = ["cta-btn", variantClass, className].filter(Boolean).join(" ");
 
@@ -147,10 +154,8 @@ export function CtaButton(props: CtaButtonProps) {
       const href = props.href;
       if (href.startsWith("#") || (pathname === "/" && href.startsWith("/#"))) {
         const targetId = href.startsWith("#") ? href.slice(1) : href.slice(2);
-        const target = document.getElementById(targetId);
-        if (target) {
+        if (scrollToSectionId(lenis, targetId)) {
           event.preventDefault();
-          target.scrollIntoView({ behavior: "smooth", block: "start" });
           window.history.replaceState(null, "", `/#${targetId}`);
         }
       }

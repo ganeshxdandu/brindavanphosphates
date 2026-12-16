@@ -18,7 +18,7 @@ export interface MarqueeProps {
 
 const DEFAULT_ITEMS = ["QUALITY", "TECHNOLOGY", "PRECISION"];
 
-function EightPointAsterisk({
+function EditorialStar({
   gradientId,
   fromColor,
   toColor,
@@ -32,30 +32,25 @@ function EightPointAsterisk({
       viewBox="0 0 48 48"
       fill="none"
       aria-hidden="true"
-      className="h-[0.44em] w-[0.44em] shrink-0 select-none"
+      className="h-[0.42em] w-[0.42em] shrink-0 select-none"
     >
       <defs>
         <linearGradient
           id={gradientId}
-          x1="0%"
-          y1="50%"
-          x2="100%"
-          y2="50%"
+          gradientUnits="userSpaceOnUse"
+          x1="4"
+          y1="24"
+          x2="44"
+          y2="24"
         >
           <stop offset="0%" stopColor={fromColor} />
           <stop offset="100%" stopColor={toColor} />
         </linearGradient>
       </defs>
-      <g
-        stroke={`url(#${gradientId})`}
-        strokeWidth="1.75"
-        strokeLinecap="round"
-      >
-        <line x1="24" y1="3" x2="24" y2="45" />
-        <line x1="3" y1="24" x2="45" y2="24" />
-        <line x1="9.15" y1="9.15" x2="38.85" y2="38.85" />
-        <line x1="38.85" y1="9.15" x2="9.15" y2="38.85" />
-      </g>
+      <path
+        d="M24 3C25.2 17.2 30.8 22.8 45 24C30.8 25.2 25.2 30.8 24 45C22.8 30.8 17.2 25.2 3 24C17.2 22.8 22.8 17.2 24 3Z"
+        fill={`url(#${gradientId})`}
+      />
     </svg>
   );
 }
@@ -117,7 +112,7 @@ export function Marquee({
                   {word}
                 </span>
 
-                <EightPointAsterisk
+                <EditorialStar
                   gradientId={`${asteriskGradientId}-${copyIdx}-${itemIdx}`}
                   fromColor={fromColor}
                   toColor={toColor}
