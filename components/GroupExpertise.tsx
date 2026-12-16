@@ -283,8 +283,8 @@ export function GroupExpertise() {
                             </div>
 
                             {/* Right 3x2 Group Company Logos */}
-                            <div className="flex flex-1 flex-col items-start justify-start lg:items-end lg:pb-36">
-                                <div className="grid w-full max-w-[520px] grid-cols-2 items-start gap-x-5 gap-y-5 pt-1 sm:grid-cols-3 lg:pt-2">
+                            <div className="flex flex-1 flex-col items-start justify-start lg:items-end lg:pb-44">
+                                <div className="grid w-full max-w-[540px] grid-cols-2 items-start gap-x-5 gap-y-5 pt-1 sm:grid-cols-3 lg:pt-2">
                                     {GROUP_COMPANY_LOGOS.map((company) => (
                                         <div
                                             key={company.id}
@@ -298,9 +298,14 @@ export function GroupExpertise() {
                                                     sizeContext="bento"
                                                 />
                                             </div>
-                                            <span className="font-sans text-[10.5px] font-medium leading-[1.2] tracking-[-0.01em] text-brand/85 transition-colors duration-300 ease-out group-hover/logo:text-heading motion-reduce:transition-none sm:text-[11px]">
-                                                {company.name}
-                                            </span>
+                                            <div className="flex flex-col items-center gap-0.5">
+                                                <span className="font-sans text-[10.5px] font-medium leading-[1.2] tracking-[-0.01em] text-brand/85 transition-colors duration-300 ease-out group-hover/logo:text-heading motion-reduce:transition-none sm:text-[11px]">
+                                                    {company.name}
+                                                </span>
+                                                <span className="font-sans text-[9.5px] font-normal leading-[1.25] tracking-[-0.005em] text-muted/85 transition-colors duration-300 ease-out group-hover/logo:text-muted motion-reduce:transition-none sm:text-[10px]">
+                                                    ({company.description})
+                                                </span>
+                                            </div>
                                         </div>
                                     ))}
                                 </div>

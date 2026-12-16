@@ -9,7 +9,7 @@ import {
 } from "@phosphor-icons/react";
 import { useLenis } from "lenis/react";
 import { scrollPageToTop } from "@/lib/scrollTo";
-import { BriphaLogoLight } from "./BriphaLogo";
+import { BriphaLogo } from "./BriphaLogo";
 import { TealMeshBackground, type MeshBlobConfig } from "./TealMeshBackground";
 
 const FOOTER_MESH_BLOBS: MeshBlobConfig[] = [
@@ -117,7 +117,10 @@ export function Footer() {
                   href="/"
                   className="inline-flex items-center rounded transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
-                  <BriphaLogoLight />
+                  <BriphaLogo
+                    variant="light"
+                    className="h-[38px] w-auto sm:h-[42px]"
+                  />
                 </Link>
                 <span
                   aria-hidden="true"

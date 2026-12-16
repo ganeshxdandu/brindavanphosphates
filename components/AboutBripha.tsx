@@ -201,7 +201,7 @@ export function AboutBripha() {
             className="max-sm:sticky max-sm:top-0 max-sm:z-20 max-sm:bg-page max-sm:pt-8 max-sm:pb-6 sm:contents"
           >
             <p className="font-sans text-[14px] font-normal tracking-[-0.01em] text-eyebrow sm:text-[15px]">
-              What&apos;s BRIPHA
+              Introducing BRIPHA
             </p>
 
             <h2
@@ -229,17 +229,22 @@ export function AboutBripha() {
           </div>
         </div>
 
-        <div className="relative z-10 mt-6 grid grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 lg:mt-11 xl:grid-cols-4 xl:gap-4">
+        <div className="relative z-10 mt-6 grid grid-cols-1 gap-2.5 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:mt-11 xl:grid-cols-4 xl:gap-4">
           {PILLARS.map(({ title, Icon }) => (
             <article
               key={title}
-              className="flex min-h-[210px] flex-col justify-between rounded-[14px] bg-card-tinted p-6 transition-colors duration-200 hover:bg-card-hover sm:min-h-[236px] sm:p-7 xl:min-h-[268px] xl:px-5 xl:py-7"
+              className="flex flex-row items-center gap-3.5 rounded-[12px] bg-card-tinted p-3.5 transition-colors duration-200 hover:bg-card-hover sm:min-h-[236px] sm:flex-col sm:items-stretch sm:justify-between sm:gap-0 sm:rounded-[14px] sm:p-7 xl:min-h-[268px] xl:px-5 xl:py-7"
             >
-              <div className="flex h-[42px] w-[42px] items-center justify-center rounded-full bg-card text-brand">
-                <Icon size={20} weight="fill" aria-hidden="true" />
+              <div className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full bg-card text-brand sm:h-[42px] sm:w-[42px]">
+                <Icon
+                  size={18}
+                  weight="fill"
+                  aria-hidden="true"
+                  className="sm:h-5 sm:w-5"
+                />
               </div>
 
-              <h3 className="mt-8 font-sans text-[17px] font-medium leading-[1.26] tracking-[-0.03em] text-heading max-sm:max-w-[235px] min-[375px]:text-[18px] sm:mt-10 sm:text-[21px] lg:text-[23px] xl:text-[22px] xl:leading-[1.24] xl:tracking-[-0.045em] min-[1360px]:text-[24px]">
+              <h3 className="mt-0 font-sans text-[14.5px] font-medium leading-[1.3] tracking-[-0.02em] text-heading min-[375px]:text-[15px] sm:mt-10 sm:text-[21px] sm:leading-[1.26] sm:tracking-[-0.03em] lg:text-[23px] xl:text-[22px] xl:leading-[1.24] xl:tracking-[-0.045em] min-[1360px]:text-[24px]">
                 {title}
               </h3>
             </article>

@@ -1,12 +1,11 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { scrollPageToTop, scrollToSectionId } from "@/lib/scrollTo";
-import { BriphaLogoLight } from "./BriphaLogo";
+import { BriphaLogo } from "./BriphaLogo";
 import { CtaButton } from "./CtaButton";
 
 const NAV_ITEMS = [
@@ -87,18 +86,10 @@ function NavbarBar({
               : "focus-visible:outline-[var(--focus-ring)]"
           }`}
         >
-          {isHeroTransparent ? (
-            <BriphaLogoLight className="h-[19px] w-auto text-white sm:h-[21px]" />
-          ) : (
-            <Image
-              src="/bripha.svg"
-              alt="BRIPHA"
-              width={105}
-              height={17}
-              priority={!floating}
-              className="h-[19px] w-auto sm:h-[21px]"
-            />
-          )}
+          <BriphaLogo
+            variant={isHeroTransparent ? "light" : "color"}
+            className="h-[34px] w-auto sm:h-[38px]"
+          />
         </Link>
 
         {/* Center Navigation Links */}

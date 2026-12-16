@@ -22,9 +22,14 @@ function LogoTrack({ hidden = false }: { hidden?: boolean }) {
             />
           </div>
 
-          <span className="whitespace-nowrap font-sans text-[11px] font-medium tracking-[-0.01em] text-brand/85 transition-colors duration-300 ease-out group-hover/logo:text-heading motion-reduce:transition-none sm:text-[12px]">
-            {company.name}
-          </span>
+          <div className="flex flex-col items-center gap-0.5 text-center">
+            <span className="whitespace-nowrap font-sans text-[11px] font-medium tracking-[-0.01em] text-brand/85 transition-colors duration-300 ease-out group-hover/logo:text-heading motion-reduce:transition-none sm:text-[12px]">
+              {company.name}
+            </span>
+            <span className="whitespace-nowrap font-sans text-[10px] font-normal tracking-[-0.005em] text-muted/85 transition-colors duration-300 ease-out group-hover/logo:text-muted motion-reduce:transition-none sm:text-[10.5px]">
+              ({company.description})
+            </span>
+          </div>
         </div>
       ))}
     </div>

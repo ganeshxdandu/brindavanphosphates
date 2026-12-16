@@ -11,6 +11,7 @@ export interface GroupLogoPath {
 export interface GroupCompanyLogoConfig {
   id: GroupCompanyId;
   name: string;
+  description: string;
   assetPath: string;
   viewBox: string;
   aspectRatio: number;
@@ -23,6 +24,7 @@ export const GROUP_COMPANY_LOGOS: GroupCompanyLogoConfig[] = [
   {
     "id": "ca",
     "name": "Cauvery Aqua",
+    "description": "Animal Nutrition & Formulation",
     "assetPath": "/logo-strip/CA.svg",
     "viewBox": "36 36 888 488",
     "aspectRatio": 1.8197,
@@ -118,6 +120,7 @@ export const GROUP_COMPANY_LOGOS: GroupCompanyLogoConfig[] = [
   {
     "id": "kn",
     "name": "Kamadhenu Nutrients",
+    "description": "Animal Nutrition & Formulation",
     "assetPath": "/logo-strip/KN.svg",
     "viewBox": "24 192 1206 868",
     "aspectRatio": 1.3894,
@@ -178,6 +181,7 @@ export const GROUP_COMPANY_LOGOS: GroupCompanyLogoConfig[] = [
   {
     "id": "np",
     "name": "NihaPak",
+    "description": "Polymer Packaging",
     "assetPath": "/logo-strip/NP.svg",
     "viewBox": "64 68 1114 1116",
     "aspectRatio": 0.9982,
@@ -210,6 +214,7 @@ export const GROUP_COMPANY_LOGOS: GroupCompanyLogoConfig[] = [
   {
     "id": "vnpl",
     "name": "V.N. Plastic",
+    "description": "Polymer Packaging",
     "assetPath": "/logo-strip/VNPL.svg",
     "viewBox": "120 135 933 1010",
     "aspectRatio": 0.9238,
@@ -452,6 +457,7 @@ export const GROUP_COMPANY_LOGOS: GroupCompanyLogoConfig[] = [
   {
     "id": "ab",
     "name": "Arizona Biotech",
+    "description": "Biofertilizers & Biopesticides",
     "assetPath": "/logo-strip/AB.svg",
     "viewBox": "70 32 1376 968",
     "aspectRatio": 1.4215,
@@ -567,7 +573,8 @@ export const GROUP_COMPANY_LOGOS: GroupCompanyLogoConfig[] = [
   },
   {
     "id": "bppl",
-    "name": "Brindavan Phosphates Pharma",
+    "name": "Brindavan Phosphates",
+    "description": "Animal Nutrition & Formulation",
     "assetPath": "/logo-strip/BPPL.svg",
     "viewBox": "112 115 1248 872",
     "aspectRatio": 1.4312,
