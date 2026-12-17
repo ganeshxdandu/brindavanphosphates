@@ -87,7 +87,7 @@ function NavbarBar({
           }`}
         >
           <BriphaLogo
-            variant={isHeroTransparent ? "light" : "color"}
+            variant="color"
             className="h-[34px] w-auto sm:h-[38px]"
           />
         </Link>

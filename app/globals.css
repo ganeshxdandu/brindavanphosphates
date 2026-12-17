@@ -369,3 +369,18 @@
     transform: scale(0.9);
   }
 }
+
+@keyframes map-beacon-pulse {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.65);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}

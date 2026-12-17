@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Cow, Pill, Plant } from "@phosphor-icons/react";
 import { GroupLogo } from "./GroupLogo";
+import { InteractiveIndiaMap } from "./InteractiveIndiaMap";
 import { TealMeshBackground, type MeshBlobConfig } from "./TealMeshBackground";
 import { GROUP_COMPANY_LOGOS } from "@/data/groupLogos";
 
@@ -257,9 +258,9 @@ export function GroupExpertise() {
                         </div>
 
                         {/* Body */}
-                        <div className="relative z-10 mt-5 flex flex-1 flex-col justify-between gap-6 sm:mt-6">
+                        <div className="relative z-10 mt-5 flex flex-1 flex-col justify-between gap-10 sm:mt-6 sm:gap-11 lg:gap-6">
                             {/* Top Row: Group Heading + Divider + Single-Line Marquee */}
-                            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-7">
+                            <div className="flex flex-col gap-9 lg:flex-row lg:items-center lg:gap-7">
                                 <h3 className="shrink-0 font-serif text-[34px] font-normal leading-[1.03] tracking-[-0.085em] text-heading sm:text-[40px] xl:text-[44px]">
                                     Brindavan
                                     <br />
@@ -343,7 +344,7 @@ export function GroupExpertise() {
                         {/* Bottom Architectural Building Corner */}
                         <div
                             aria-hidden="true"
-                            className="pointer-events-none -mt-6 -mb-6 -mr-6 ml-auto w-[340px] max-w-[calc(100%+24px)] select-none sm:-mt-10 sm:-mb-7 sm:-mr-8 sm:w-[420px] lg:absolute lg:right-0 lg:bottom-0 lg:m-0 lg:w-[440px] lg:max-w-none xl:w-[500px]"
+                            className="pointer-events-none -mt-10 -mb-6 -mr-6 ml-auto w-[340px] max-w-[calc(100%+24px)] select-none sm:-mt-12 sm:-mb-7 sm:-mr-8 sm:w-[420px] lg:absolute lg:right-0 lg:bottom-0 lg:m-0 lg:w-[440px] lg:max-w-none xl:w-[500px]"
                         >
                             <Image
                                 src="/building_corner.png"
@@ -356,25 +357,16 @@ export function GroupExpertise() {
                     </article>
 
                     {/* Card 2: Industrial Presence Across 4 States */}
-                    <article className="relative flex aspect-square flex-col justify-end overflow-hidden rounded-[14px] p-6 sm:p-7">
+                    <article className="relative flex aspect-square flex-col justify-between overflow-hidden rounded-[14px] p-6 sm:p-7">
                         <TealMeshBackground blobs={MAP_CARD_MESH} />
 
-                        <Image
-                            src="/indian-map.svg"
-                            alt="India map highlighting Uttarakhand, Uttar Pradesh, Gujarat, and Karnataka"
-                            width={243}
-                            height={400}
-                            unoptimized
-                            className="pointer-events-none absolute -top-5 -right-2 z-10 h-[calc(100%+28px)] w-auto max-w-none select-none"
-                        />
-
-                        <h3 className="relative z-10 max-w-[220px] font-sans text-[24px] font-medium leading-[1.14] tracking-[-0.025em] text-white sm:text-[26px] lg:text-[27px]">
-                            Industrial
-                            <br />
-                            Presence
+                        <h3 className="relative z-10 font-sans text-[24px] font-medium leading-[1.14] tracking-[-0.025em] text-white sm:text-[26px] lg:text-[27px]">
+                            Industrial Presence
                             <br />
                             Across 4 States.
                         </h3>
+
+                        <InteractiveIndiaMap />
                     </article>
                 </div>
 
