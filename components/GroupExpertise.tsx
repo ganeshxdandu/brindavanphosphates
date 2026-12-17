@@ -241,9 +241,9 @@ export function GroupExpertise() {
             {/* Bento Grid */}
             <div className="mt-10 flex flex-col gap-4 sm:mt-12 lg:mt-14">
                 {/* Row 1: Group Overview (Wide) + 4-State Map */}
-                <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.86fr)_minmax(0,1fr)]">
+                <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
                     {/* Card 1: The Group */}
-                    <article className="relative flex min-h-[350px] flex-col justify-between overflow-hidden rounded-[14px] border border-border-subtle/80 bg-[#f6f9fa] px-6 pt-5 pb-6 sm:px-8 sm:pt-6 sm:pb-7 lg:min-h-[380px]">
+                    <article className="relative flex min-h-[350px] flex-col justify-between overflow-hidden rounded-[14px] border border-border-subtle/80 bg-[#f6f9fa] px-6 pt-5 pb-6 sm:px-8 sm:pt-6 sm:pb-7 lg:col-span-2 lg:min-h-0">
                         {/* Top Eyebrow Line */}
                         <div className="relative z-10 flex items-center gap-4 font-sans text-[12px] font-normal tracking-tight text-muted sm:text-[13px]">
                             <span className="shrink-0">The Group</span>
@@ -257,10 +257,10 @@ export function GroupExpertise() {
                         </div>
 
                         {/* Body */}
-                        <div className="relative z-10 mt-6 flex flex-1 flex-col justify-between gap-8 lg:flex-row lg:items-stretch">
-                            {/* Left Title & 32+ Metric */}
-                            <div className="flex flex-col justify-between">
-                                <h3 className="font-serif text-[36px] font-normal leading-[1.03] tracking-[-0.085em] text-heading sm:text-[42px] lg:text-[46px]">
+                        <div className="relative z-10 mt-5 flex flex-1 flex-col justify-between gap-6 sm:mt-6">
+                            {/* Top Row: Group Heading + Divider + Single-Line Marquee */}
+                            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-7">
+                                <h3 className="shrink-0 font-serif text-[34px] font-normal leading-[1.03] tracking-[-0.085em] text-heading sm:text-[40px] xl:text-[44px]">
                                     Brindavan
                                     <br />
                                     Kamadhenu
@@ -268,54 +268,82 @@ export function GroupExpertise() {
                                     Group
                                 </h3>
 
-                                <div className="mt-8 flex items-center gap-3.5 pt-2 lg:mt-auto">
-                                    <span className="font-sans text-[48px] font-medium leading-none tracking-[-0.04em] text-heading tabular-nums sm:text-[50px]">
-                                        32+
-                                    </span>
-                                    <p className="font-sans text-[12px] font-normal tracking-tighter leading-[1.3] text-muted sm:text-[13px]">
-                                        Years of
-                                        <br />
-                                        manufacturing
-                                        <br />
-                                        experience
-                                    </p>
+                                <span
+                                    aria-hidden="true"
+                                    className="hidden h-14 w-px shrink-0 bg-border-subtle lg:block"
+                                />
+
+                                <div className="min-w-0 flex-1">
+                                    <div className="logo-strip-mask w-full overflow-hidden">
+                                        <div
+                                            className="logo-marquee py-1"
+                                            style={{ animationDuration: "28s" }}
+                                        >
+                                            {[0, 1].map((dupIndex) => (
+                                                <div
+                                                    key={dupIndex}
+                                                    aria-hidden={dupIndex === 1}
+                                                    className="flex shrink-0 items-start gap-7 pr-7 sm:gap-9 sm:pr-9"
+                                                >
+                                                    {GROUP_COMPANY_LOGOS.map(
+                                                        (company) => (
+                                                            <div
+                                                                key={`${dupIndex}-${company.id}`}
+                                                                className="group/logo flex shrink-0 flex-col items-center gap-1.5 text-center opacity-80 transition-opacity duration-300 ease-out hover:opacity-100 motion-reduce:transition-none"
+                                                            >
+                                                                <div className="flex h-[34px] items-center justify-center sm:h-[38px]">
+                                                                    <GroupLogo
+                                                                        id={
+                                                                            company.id
+                                                                        }
+                                                                        variant="mono"
+                                                                        hoverRevealColor
+                                                                        sizeContext="bento"
+                                                                    />
+                                                                </div>
+                                                                <div className="flex flex-col items-center gap-0.5">
+                                                                    <span className="whitespace-nowrap font-sans text-[10.5px] font-medium leading-[1.2] tracking-[-0.01em] text-brand/85 transition-colors duration-300 ease-out group-hover/logo:text-heading motion-reduce:transition-none sm:text-[11px]">
+                                                                        {
+                                                                            company.name
+                                                                        }
+                                                                    </span>
+                                                                    <span className="whitespace-nowrap font-sans text-[9.5px] font-normal leading-[1.25] tracking-[-0.005em] text-muted/85 transition-colors duration-300 ease-out group-hover/logo:text-muted motion-reduce:transition-none sm:text-[10px]">
+                                                                        (
+                                                                        {
+                                                                            company.description
+                                                                        }
+                                                                        )
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                        ),
+                                                    )}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
-                            {/* Right 3x2 Group Company Logos */}
-                            <div className="flex flex-1 flex-col items-start justify-start lg:items-end lg:pb-44">
-                                <div className="grid w-full max-w-[540px] grid-cols-2 items-start gap-x-5 gap-y-5 pt-1 sm:grid-cols-3 lg:pt-2">
-                                    {GROUP_COMPANY_LOGOS.map((company) => (
-                                        <div
-                                            key={company.id}
-                                            className="group/logo flex flex-col items-center gap-2 text-center opacity-80 transition-opacity duration-300 ease-out hover:opacity-100 motion-reduce:transition-none"
-                                        >
-                                            <div className="flex h-[36px] items-center justify-center sm:h-[40px]">
-                                                <GroupLogo
-                                                    id={company.id}
-                                                    variant="mono"
-                                                    hoverRevealColor
-                                                    sizeContext="bento"
-                                                />
-                                            </div>
-                                            <div className="flex flex-col items-center gap-0.5">
-                                                <span className="font-sans text-[10.5px] font-medium leading-[1.2] tracking-[-0.01em] text-brand/85 transition-colors duration-300 ease-out group-hover/logo:text-heading motion-reduce:transition-none sm:text-[11px]">
-                                                    {company.name}
-                                                </span>
-                                                <span className="font-sans text-[9.5px] font-normal leading-[1.25] tracking-[-0.005em] text-muted/85 transition-colors duration-300 ease-out group-hover/logo:text-muted motion-reduce:transition-none sm:text-[10px]">
-                                                    ({company.description})
-                                                </span>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
+                            {/* Bottom-Left 32+ Metric */}
+                            <div className="flex items-center gap-3.5 pt-1 lg:mt-auto">
+                                <span className="font-sans text-[48px] font-medium leading-none tracking-[-0.04em] text-heading tabular-nums sm:text-[50px]">
+                                    32+
+                                </span>
+                                <p className="font-sans text-[12px] font-normal tracking-tighter leading-[1.3] text-muted sm:text-[13px]">
+                                    Years of
+                                    <br />
+                                    manufacturing
+                                    <br />
+                                    experience
+                                </p>
                             </div>
                         </div>
 
                         {/* Bottom Architectural Building Corner */}
                         <div
                             aria-hidden="true"
-                            className="pointer-events-none -mt-12 -mb-6 -mr-6 ml-auto w-[340px] max-w-[calc(100%+24px)] select-none sm:-mt-20 sm:-mb-7 sm:-mr-8 sm:w-[440px] lg:absolute lg:right-0 lg:bottom-0 lg:m-0 lg:w-[540px] lg:max-w-none"
+                            className="pointer-events-none -mt-6 -mb-6 -mr-6 ml-auto w-[340px] max-w-[calc(100%+24px)] select-none sm:-mt-10 sm:-mb-7 sm:-mr-8 sm:w-[420px] lg:absolute lg:right-0 lg:bottom-0 lg:m-0 lg:w-[440px] lg:max-w-none xl:w-[500px]"
                         >
                             <Image
                                 src="/building_corner.png"
@@ -328,7 +356,7 @@ export function GroupExpertise() {
                     </article>
 
                     {/* Card 2: Industrial Presence Across 4 States */}
-                    <article className="relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[14px] p-6 sm:p-7 lg:min-h-[380px]">
+                    <article className="relative flex aspect-square flex-col justify-end overflow-hidden rounded-[14px] p-6 sm:p-7">
                         <TealMeshBackground blobs={MAP_CARD_MESH} />
 
                         <Image
@@ -353,7 +381,7 @@ export function GroupExpertise() {
                 {/* Row 2: Three Equal Cards */}
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                     {/* Card 3: Expertise Across Four Industries */}
-                    <article className="relative flex min-h-[320px] flex-col justify-between overflow-hidden rounded-[14px] p-6 sm:p-7 lg:min-h-[336px]">
+                    <article className="relative flex aspect-square flex-col justify-between overflow-hidden rounded-[14px] p-6 sm:p-7">
                         <TealMeshBackground blobs={INDUSTRIES_CARD_MESH} />
 
                         <h3 className="relative z-10 text-center font-sans text-[28px] font-medium leading-[1.18] tracking-[-0.045em] text-white sm:text-[22px]">
@@ -418,7 +446,7 @@ export function GroupExpertise() {
                     </article>
 
                     {/* Card 4: Established Relationships With Industry Leaders */}
-                    <article className="flex min-h-[320px] flex-col justify-between rounded-[14px] border border-border-subtle/80 bg-[#f6f9fa] p-5 sm:p-6 lg:min-h-[336px]">
+                    <article className="flex aspect-square flex-col justify-between overflow-hidden rounded-[14px] border border-border-subtle/80 bg-[#f6f9fa] p-5 sm:p-6">
                         <div>
                             <div className="flex h-[106px] flex-col items-center justify-center gap-2 rounded-[10px] border border-border-subtle/75 bg-white/40 px-5 text-center sm:h-[114px]">
                                 <Image
@@ -459,7 +487,7 @@ export function GroupExpertise() {
                             </div>
                         </div>
 
-                        <h3 className="mt-5 font-sans text-[28px] font-medium leading-[1.2] tracking-[-0.045em] text-heading sm:text-[24px]">
+                        <h3 className="mt-3 font-sans text-[26px] font-medium leading-[1.2] tracking-[-0.045em] text-heading sm:mt-4 sm:text-[24px]">
                             Established Relationships
                             <br />
                             With Industry Leaders.
@@ -467,14 +495,14 @@ export function GroupExpertise() {
                     </article>
 
                     {/* Card 5: Certifications Across Our Group */}
-                    <article className="flex min-h-[320px] flex-col gap-6 rounded-[14px] border border-border-subtle/80 bg-[#f6f9fa] p-5 sm:p-6 lg:min-h-[336px]">
-                        <h3 className="font-sans text-[28px] font-medium leading-[1.2] tracking-[-0.045em] text-heading sm:text-[24px]">
+                    <article className="flex aspect-square flex-col gap-4 overflow-hidden rounded-[14px] border border-border-subtle/80 bg-[#f6f9fa] p-5 sm:gap-5 sm:p-6">
+                        <h3 className="font-sans text-[26px] font-medium leading-[1.2] tracking-[-0.045em] text-heading sm:text-[24px]">
                             Certifications Across
                             <br />
                             Our Group
                         </h3>
 
-                        <div className="relative flex min-h-[182px] flex-1 flex-col items-center justify-between overflow-hidden rounded-[10px] px-5 py-5 sm:min-h-[192px]">
+                        <div className="relative flex min-h-[140px] flex-1 flex-col items-center justify-between overflow-hidden rounded-[10px] px-5 py-5">
                             <TealMeshBackground
                                 blobs={CERTIFICATIONS_CARD_MESH}
                                 showGrid

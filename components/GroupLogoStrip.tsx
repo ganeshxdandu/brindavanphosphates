@@ -46,7 +46,7 @@ export function GroupLogoStrip() {
         id="group-strip-heading"
         className="text-center font-sans text-[15px] font-normal tracking-[-0.02em] text-body sm:text-[17px] lg:text-[20px]"
       >
-        Part of Brindavan-Kamadhenu Group
+        Part of the Brindavan Kamadhenu Group
       </p>
 
       <div className="logo-strip-mask mt-8 overflow-hidden sm:mt-10 lg:mt-12">
