@@ -2,14 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Play, X } from "@phosphor-icons/react";
+import { X } from "@phosphor-icons/react";
 
 const YOUTUBE_VIDEO_ID = "AOSZy1CTDAI";
 const YOUTUBE_EMBED_URL = `https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&rel=0&modestbranding=1`;
 
 type ModalState = "closed" | "opening" | "open" | "closing";
 
-export function CorporateFilm() {
+export function CorporateFilm({ embedded = false }: { embedded?: boolean }) {
   const [modalState, setModalState] = useState<ModalState>("closed");
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -99,13 +99,19 @@ export function CorporateFilm() {
     };
   }, [isRendered, modalState, closeModal]);
 
+  const Wrapper = embedded ? "div" : "section";
+
   return (
-    <section
+    <Wrapper
       id="corporate-film"
-      aria-labelledby="corporate-film-heading"
-      className="mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-8 sm:py-14 lg:px-[36px] lg:py-16"
+      aria-label={embedded ? undefined : "Corporate film"}
+      className={
+        embedded
+          ? "mx-auto mt-8 w-full max-w-[1440px] px-4 sm:mt-10 sm:px-8 lg:mt-12 lg:px-[36px]"
+          : "mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-8 sm:py-14 lg:px-[36px] lg:py-16"
+      }
     >
-      <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-[#07262c] sm:aspect-[16/9] sm:rounded-[20px] lg:aspect-[21/9] lg:rounded-[22px]">
+      <div className="group relative aspect-video w-full overflow-hidden rounded-[16px] bg-black sm:rounded-[20px] lg:aspect-auto lg:h-[90vh] lg:rounded-[22px]">
         {/* Facility thumbnail poster */}
         <Image
           src="/thumbnail.png"
@@ -115,45 +121,59 @@ export function CorporateFilm() {
           className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
 
-        {/* Atmospheric Dark Scrim + Bottom-Left Editorial Vignette */}
+        {/* Black Overlay */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[#07262c]/45 transition-colors duration-500 group-hover:bg-[#07262c]/38 motion-reduce:transition-none"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#061e23]/88 via-[#07262c]/35 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-black/45 transition-colors duration-500 group-hover:bg-black/38 motion-reduce:transition-none"
         />
 
         {/* Center Minimal Circular Play Button */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 z-10 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-white/15 text-white shadow-[0_12px_32px_rgba(6,31,36,0.28)] backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:border-white/70 group-hover:bg-white/25 motion-reduce:transition-none motion-reduce:group-hover:scale-100 sm:h-20 sm:w-20"
+          className="pointer-events-none absolute left-1/2 top-1/2 z-10 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/45 bg-white/15 text-white shadow-[0_12px_32px_rgba(0,0,0,0.3)] backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:border-white/75 group-hover:bg-white/25 motion-reduce:transition-none motion-reduce:group-hover:scale-100 sm:h-20 sm:w-20"
         >
-          <Play
-            size={24}
-            weight="fill"
-            className="translate-x-[1.5px] sm:h-7 sm:w-7"
-          />
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+            className="h-5 w-5 translate-x-[1px] sm:h-6 sm:w-6"
+          >
+            <path d="M7.5 5.25C7.5 4.84 7.95 4.59 8.3 4.8L19.05 11.55C19.38 11.76 19.38 12.24 19.05 12.45L8.3 19.2C7.95 19.41 7.5 19.16 7.5 18.75V5.25Z" />
+          </svg>
         </div>
 
-        {/* Bottom-Left Editorial Title & CTA */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-start p-5 sm:p-8 lg:p-11">
-          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#87dce8] sm:text-[11.5px]">
-            INSIDE BRIPHA
-          </p>
-
-          <h2
-            id="corporate-film-heading"
-            className="mt-2 max-w-[560px] font-sans text-[24px] font-medium leading-[1.12] tracking-[-0.03em] text-white sm:text-[32px] lg:text-[38px]"
-          >
-            A Glimpse Into Our Operations.
-          </h2>
-
-          <span className="mt-3.5 inline-flex items-center gap-2 border-b border-white/35 pb-0.5 font-sans text-[13.5px] font-medium tracking-[-0.01em] text-white/90 transition-colors duration-200 group-hover:border-white group-hover:text-white motion-reduce:transition-none sm:mt-4 sm:text-[14.5px]">
-            <span>Watch Corporate Film</span>
-            <Play size={12} weight="fill" aria-hidden="true" />
+        {/* Minimal "Play video" + Hand-Drawn Curved Arrow Pointing at Play Button */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[calc(50%+30px)] top-[calc(50%+26px)] z-10 flex items-end gap-2 text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none sm:right-[calc(50%+38px)] sm:top-[calc(50%+32px)] sm:gap-2.5"
+        >
+          <span className="pb-0.5 font-sans text-[14px] font-medium tracking-[-0.015em] whitespace-nowrap drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)] sm:text-[16px]">
+            Play video
           </span>
+
+          <svg
+            width="56"
+            height="40"
+            viewBox="0 0 56 40"
+            fill="none"
+            className="h-[32px] w-[46px] shrink-0 drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] sm:h-[40px] sm:w-[56px]"
+          >
+            <path
+              d="M4 33C17 32 32 25 46 8"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+            <path
+              d="M36 9.5C40.5 8.5 44.5 7.5 47.5 6.5C47 10.2 46.8 14 47.2 17.5"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </div>
 
         {/* Full-Surface Accessible Trigger Button */}
@@ -237,6 +257,6 @@ export function CorporateFilm() {
           </div>
         </div>
       )}
-    </section>
+    </Wrapper>
   );
 }

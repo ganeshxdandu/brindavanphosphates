@@ -167,16 +167,35 @@ export function RecaptchaV2({
   onTokenChange,
   className = "",
 }: RecaptchaV2Props) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<number | null>(null);
   const onTokenChangeRef = useRef(onTokenChange);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [loadError, setLoadError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const [scale, setScale] = useState(1);
 
   useEffect(() => {
     onTokenChangeRef.current = onTokenChange;
   }, [onTokenChange]);
+
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+
+    const updateScale = () => {
+      const availableWidth = el.clientWidth;
+      if (availableWidth <= 0) return;
+      const nextScale = Math.min(1, availableWidth / 304);
+      setScale(Math.round(nextScale * 1000) / 1000);
+    };
+
+    updateScale();
+    const observer = new ResizeObserver(updateScale);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const handleRetry = useCallback(() => {
     setStatus("loading");
@@ -274,15 +293,27 @@ export function RecaptchaV2({
           </button>
         </div>
       ) : (
-        <div className="relative min-h-[78px] w-full overflow-hidden">
+        <div
+          ref={wrapperRef}
+          className="relative w-full overflow-visible"
+          style={{ minHeight: `${Math.ceil(78 * scale)}px` }}
+        >
           {status === "loading" && (
-            <div className="pointer-events-none absolute inset-0 z-10 flex h-[74px] max-w-[304px] items-center rounded-[4px] border border-[#e3eaec] bg-[#f8fafb] px-3.5 font-sans text-[12.5px] text-muted">
+            <div className="pointer-events-none absolute inset-0 z-10 flex h-[74px] w-full max-w-[304px] items-center rounded-[4px] border border-[#e3eaec] bg-[#f8fafb] px-3.5 font-sans text-[12.5px] text-muted">
               Loading verification check...
             </div>
           )}
           <div
             ref={containerRef}
-            className="origin-top-left max-[380px]:scale-[0.88]"
+            className="w-[304px] origin-top-left"
+            style={
+              scale < 1
+                ? {
+                    transform: `scale(${scale})`,
+                    height: `${Math.ceil(78 * scale)}px`,
+                  }
+                : undefined
+            }
           />
         </div>
       )}

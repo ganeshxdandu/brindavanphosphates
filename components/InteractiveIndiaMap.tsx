@@ -74,7 +74,7 @@ export function InteractiveIndiaMap() {
       onFocus={() => setIsPaused(true)}
       onBlur={() => setIsPaused(false)}
     >
-      <div className="relative aspect-[246/275] h-full max-h-full max-w-full translate-x-3 sm:translate-x-4">
+      <div className="relative aspect-[246/275] h-[86%] max-h-full max-w-[66%] sm:h-[88%] sm:max-w-[68%] md:translate-x-8 lg:h-full lg:max-w-full lg:translate-x-3">
         <Image
           src="/indian-map.svg?v=3"
           alt="India map highlighting Uttarakhand, Uttar Pradesh, Gujarat, and Karnataka"

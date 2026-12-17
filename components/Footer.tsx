@@ -115,11 +115,11 @@ export function Footer() {
               <div className="flex flex-wrap items-center gap-3.5">
                 <Link
                   href="/"
-                  className="inline-flex items-center rounded transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  className="inline-flex h-[56px] items-center justify-center rounded-[6px] bg-white/95 px-3.5 shadow-[0_8px_22px_rgba(5,31,36,0.18)] ring-1 ring-white/70 transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
                   <BriphaLogo
-                    variant="light"
-                    className="h-[38px] w-auto sm:h-[42px]"
+                    variant="color"
+                    className="h-[32px] w-auto sm:h-[36px]"
                   />
                 </Link>
                 <span

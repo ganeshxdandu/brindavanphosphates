@@ -344,7 +344,7 @@ export function GroupExpertise() {
                         {/* Bottom Architectural Building Corner */}
                         <div
                             aria-hidden="true"
-                            className="pointer-events-none -mt-10 -mb-6 -mr-6 ml-auto w-[340px] max-w-[calc(100%+24px)] select-none sm:-mt-12 sm:-mb-7 sm:-mr-8 sm:w-[420px] lg:absolute lg:right-0 lg:bottom-0 lg:m-0 lg:w-[440px] lg:max-w-none xl:w-[500px]"
+                            className="pointer-events-none -mt-10 -mb-6 -mr-6 ml-auto w-[340px] max-w-[calc(100%+24px)] select-none sm:-mt-16 sm:-mb-7 sm:-mr-8 sm:w-[460px] sm:max-w-[calc(100%+32px)] md:-mt-24 md:w-[540px] lg:absolute lg:right-0 lg:bottom-0 lg:m-0 lg:w-[440px] lg:max-w-none xl:w-[500px]"
                         >
                             <Image
                                 src="/building_corner.png"
@@ -370,8 +370,8 @@ export function GroupExpertise() {
                     </article>
                 </div>
 
-                {/* Row 2: Three Equal Cards */}
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                {/* Row 2: Three Equal Cards (2-col + spanned bottom on tablet, 3-col on desktop) */}
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                     {/* Card 3: Expertise Across Four Industries */}
                     <article className="relative flex aspect-square flex-col justify-between overflow-hidden rounded-[14px] p-6 sm:p-7">
                         <TealMeshBackground blobs={INDUSTRIES_CARD_MESH} />
@@ -487,7 +487,7 @@ export function GroupExpertise() {
                     </article>
 
                     {/* Card 5: Certifications Across Our Group */}
-                    <article className="flex aspect-square flex-col gap-4 overflow-hidden rounded-[14px] border border-border-subtle/80 bg-[#f6f9fa] p-5 sm:gap-5 sm:p-6">
+                    <article className="flex aspect-square flex-col gap-4 overflow-hidden rounded-[14px] border border-border-subtle/80 bg-[#f6f9fa] p-5 sm:gap-5 sm:p-6 md:col-span-2 md:aspect-auto md:min-h-[290px] lg:col-span-1 lg:aspect-square">
                         <h3 className="font-sans text-[26px] font-medium leading-[1.2] tracking-[-0.045em] text-heading sm:text-[24px]">
                             Certifications Across
                             <br />

@@ -283,44 +283,25 @@ export function Capabilities() {
       id="capabilities"
       ref={sectionRef}
       aria-label="Our Capabilities"
-      className="relative mx-auto h-[460vh] w-full max-w-[1440px]"
+      className="relative h-[460vh] w-full border-y border-border-subtle/50 bg-[#f4f8f9]"
     >
-      <div className="sticky top-0 flex h-screen w-full flex-col justify-between overflow-hidden bg-page px-4 py-6 supports-[height:100dvh]:h-[100dvh] sm:px-8 sm:py-8 lg:px-[36px] lg:py-9">
-        {/* Intro Choreography Overlay (animates into 01/04 Tablets during initial pinned scroll) */}
-        <div
-          ref={introLayerRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-5 text-center"
-        >
-          <h2 className="relative max-w-[680px] font-sans text-[34px] font-medium leading-[1.1] tracking-[-0.035em] text-heading sm:text-[48px] lg:text-[58px]">
-            Four Dosage Forms.
-            <span className="block text-statement-muted">
-              Engineered for Scale.
-            </span>
-          </h2>
-
-          <p className="relative mt-4 max-w-[540px] font-sans text-[15px] tracking-tight font-normal leading-[1.5] text-muted sm:text-[17px] lg:text-[20px]">
-            Dedicated manufacturing lines spanning solid, semisolid, and liquid
-            oral formulations.
-          </p>
-        </div>
-
-        {/* Main 4-Slide Capability Stage */}
-        <div
-          ref={showcaseLayerRef}
-          style={{ opacity: 0 }}
-          className="relative z-10 flex h-full w-full flex-col justify-between"
-        >
-          {/* Top Chrome */}
-          <div className="flex items-center justify-between">
-            <p className="flex items-center gap-1 font-sans text-[11px] tracking-[-0.02em] uppercase sm:text-[12px]">
+      <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#f4f8f9] supports-[height:100dvh]:h-[100dvh]">
+        <div className="relative mx-auto flex h-full w-full max-w-[1440px] flex-col justify-between px-4 py-6 sm:px-8 sm:py-8 lg:px-[36px] lg:py-9">
+          {/* Always-visible Top Chrome Anchor */}
+          <div className="relative z-30 flex shrink-0 items-center gap-4">
+            <p className="flex shrink-0 items-center gap-1 font-sans text-[11px] tracking-[-0.02em] uppercase sm:text-[12px]">
               <span className="font-normal text-eyebrow">OUR</span>
               <span className="font-semibold text-heading">CAPABILITIES</span>
             </p>
 
+            <span
+              aria-hidden="true"
+              className="h-px flex-1 bg-border-subtle/80"
+            />
+
             <p
               aria-live="polite"
-              className="font-sans text-[13px] tabular-nums tracking-[-0.02em] sm:text-[14px]"
+              className="shrink-0 font-sans text-[13px] tabular-nums tracking-[-0.02em] sm:text-[14px]"
             >
               <span className="font-medium text-heading">
                 0{activeIndex + 1}
@@ -330,6 +311,32 @@ export function Capabilities() {
               </span>
             </p>
           </div>
+
+          {/* Intro Choreography Overlay (animates into 01/04 Tablets during initial pinned scroll) */}
+          <div
+            ref={introLayerRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-5 pt-10 text-center"
+          >
+            <h2 className="relative max-w-[680px] font-sans text-[34px] font-medium leading-[1.1] tracking-[-0.035em] text-heading sm:text-[48px] lg:text-[58px]">
+              Four Dosage Forms.
+              <span className="block text-statement-muted">
+                Engineered for Scale.
+              </span>
+            </h2>
+
+            <p className="relative mt-4 max-w-[540px] font-sans text-[15px] tracking-tight font-normal leading-[1.5] text-muted sm:text-[17px] lg:text-[20px]">
+              Dedicated manufacturing lines spanning solid, semisolid, and liquid
+              oral formulations.
+            </p>
+          </div>
+
+          {/* Main 4-Slide Capability Stage */}
+          <div
+            ref={showcaseLayerRef}
+            style={{ opacity: 0 }}
+            className="relative z-10 flex min-h-0 flex-1 flex-col justify-between"
+          >
 
           {/* Mobile / Tablet Selector Row (< lg) */}
           <div
@@ -359,8 +366,8 @@ export function Capabilities() {
             })}
           </div>
 
-          {/* Center 3-Column Stage (stacked centered flex on mobile/tablet; symmetrical 3-column grid on desktop) */}
-          <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-6 py-2 sm:gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-center lg:gap-10 xl:gap-14">
+          {/* Center Stage (stacked on mobile, side-by-side on tablet md+, symmetrical 3-column on desktop lg+) */}
+          <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-6 py-2 sm:gap-8 md:grid md:grid-cols-[auto_minmax(0,1fr)] md:items-center md:gap-10 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-12 xl:gap-16">
             {/* Left Capability Menu (Desktop lg+) */}
             <div
               role="tablist"
@@ -389,7 +396,7 @@ export function Capabilities() {
             </div>
 
             {/* Center Radial Dial + Product Visual */}
-            <div className="relative mx-auto flex h-[244px] w-[244px] items-center justify-center min-[375px]:h-[272px] min-[375px]:w-[272px] sm:h-[316px] sm:w-[316px] lg:h-[348px] lg:w-[348px] xl:h-[404px] xl:w-[404px]">
+            <div className="relative mx-auto flex h-[256px] w-[256px] items-center justify-center min-[375px]:h-[280px] min-[375px]:w-[280px] sm:h-[324px] sm:w-[324px] md:mx-0 md:h-[348px] md:w-[348px] lg:h-[404px] lg:w-[404px] xl:h-[468px] xl:w-[468px]">
               <svg
                 viewBox="0 0 400 400"
                 className="pointer-events-none absolute inset-0 h-full w-full"
@@ -452,11 +459,11 @@ export function Capabilities() {
                 aria-hidden="true"
                 className="pointer-events-none absolute bottom-[19%] left-1/2 -translate-x-1/2"
               >
-                <div className="h-3.5 w-[104px] animate-[capability-shadow_4.6s_ease-in-out_infinite] rounded-full bg-[#0a3c44]/10 blur-[9px] motion-reduce:animate-none sm:h-4 sm:w-[138px] lg:w-[158px]" />
+                <div className="h-3.5 w-[112px] animate-[capability-shadow_4.6s_ease-in-out_infinite] rounded-full bg-[#0a3c44]/10 blur-[9px] motion-reduce:animate-none sm:h-4 sm:w-[148px] lg:w-[186px] xl:w-[216px]" />
               </div>
 
               {/* Stacked 3D product images with directional transition + levitation */}
-              <div className="relative flex h-[58%] w-[58%] items-center justify-center">
+              <div className="relative flex h-[64%] w-[64%] items-center justify-center">
                 {CAPABILITIES.map((cap, index) => {
                   const isActive = index === activeIndex;
                   const directionOffset =
@@ -481,7 +488,7 @@ export function Capabilities() {
                           src={cap.image}
                           alt={cap.imageAlt}
                           fill
-                          sizes="(max-width: 639px) 150px, (max-width: 1023px) 190px, 250px"
+                          sizes="(max-width: 639px) 175px, (max-width: 1023px) 230px, 310px"
                           className={`object-contain select-none ${cap.visualOffsetClass ?? ""}`}
                           loading={index === 0 ? "eager" : undefined}
                         />
@@ -493,10 +500,10 @@ export function Capabilities() {
             </div>
 
             {/* Right Metric + Formulations & Packaging Options */}
-            <div className="mx-auto flex w-full max-w-[340px] flex-col items-center text-center lg:mx-0 lg:max-w-[325px] lg:items-start lg:text-left xl:max-w-[332px]">
+            <div className="mx-auto flex w-full max-w-[340px] flex-col items-center text-center md:mx-0 md:max-w-[330px] md:items-start md:text-left lg:max-w-[325px] xl:max-w-[332px]">
               <div
                 key={`metric-${current.id}`}
-                className="flex animate-[fadeInUp_320ms_ease-out] flex-wrap items-center justify-center gap-5 lg:justify-start lg:gap-6"
+                className="flex animate-[fadeInUp_320ms_ease-out] flex-wrap items-center justify-center gap-5 md:justify-start md:gap-6"
               >
                 <div>
                   <p className="font-sans text-[38px] font-medium leading-none tracking-[-0.04em] text-heading tabular-nums min-[375px]:text-[42px] sm:text-[48px] xl:text-[54px]">
@@ -525,7 +532,7 @@ export function Capabilities() {
 
               <div
                 key={`pills-${current.id}`}
-                className="mt-2.5 flex animate-[fadeInUp_360ms_ease-out] flex-wrap justify-center gap-1.5 sm:gap-2 lg:justify-start"
+                className="mt-2.5 flex animate-[fadeInUp_360ms_ease-out] flex-wrap justify-center gap-1.5 sm:gap-2 md:justify-start"
               >
                 {current.options.map((option) => (
                   <span
@@ -571,6 +578,7 @@ export function Capabilities() {
               SCROLL TO EXPLORE
             </p>
           </div>
+        </div>
         </div>
       </div>
     </section>

@@ -10,11 +10,11 @@ import { CtaButton } from "./CtaButton";
 
 const NAV_ITEMS = [
   { label: "Home", href: "/" },
-  { label: "Products", href: "/products" },
   { label: "Capabilities", href: "/#capabilities" },
+  { label: "Products", href: "/products" },
   { label: "Quality", href: "/#quality" },
-  { label: "Facility", href: "/#facility" },
   { label: "Group", href: "/#group" },
+  { label: "Facility", href: "/#facility" },
   { label: "Contact", href: "/#contact" },
 ];
 
@@ -72,28 +72,40 @@ function NavbarBar({
     <>
       <nav
         aria-label={floating ? "Floating navigation" : "Primary navigation"}
-        className={`flex h-[64px] w-full items-center justify-between rounded-[12px] ${
+        className={`flex h-[64px] w-full items-center justify-between rounded-[12px] lg:grid lg:grid-cols-[1fr_auto_1fr] ${
           isHeroTransparent ? "px-1 sm:px-2" : "pl-4 pr-[4px] sm:pl-5"
         } ${navSurfaceClass}`}
       >
-        {/* Left Brand Mark (pr balances right CTA width so navlinks stay centered) */}
+        {/* Left Brand Mark */}
         <Link
           href="/"
           onClick={onCloseMobile}
-          className={`flex shrink-0 items-center rounded focus-visible:outline-2 focus-visible:outline-offset-4 lg:pr-[26px] ${
+          className={`flex shrink-0 items-center rounded lg:justify-self-start focus-visible:outline-2 focus-visible:outline-offset-4 ${
             isHeroTransparent
               ? "focus-visible:outline-white"
               : "focus-visible:outline-[var(--focus-ring)]"
           }`}
         >
-          <BriphaLogo
-            variant="color"
-            className="h-[34px] w-auto sm:h-[38px]"
-          />
+          <span
+            className={
+              isHeroTransparent
+                ? "inline-flex h-[40px] items-center justify-center rounded-[8px] bg-white/95 px-2.5 shadow-[0_6px_20px_rgba(6,37,42,0.16)] ring-1 ring-white/70 backdrop-blur-md sm:h-[56px] sm:w-[196px] sm:rounded-[6px] sm:px-3"
+                : "inline-flex items-center"
+            }
+          >
+            <BriphaLogo
+              variant="color"
+              className={
+                isHeroTransparent
+                  ? "h-[24px] w-auto sm:h-[34px]"
+                  : "h-[34px] w-auto sm:h-[38px]"
+              }
+            />
+          </span>
         </Link>
 
         {/* Center Navigation Links */}
-        <ul className="hidden items-center gap-5 lg:flex xl:gap-6">
+        <ul className="hidden items-center gap-5 lg:flex lg:justify-self-center xl:gap-6">
           {NAV_ITEMS.map((item) => {
             const isActive =
               item.href === "/"
@@ -122,13 +134,13 @@ function NavbarBar({
         </ul>
 
         {/* Right Primary CTA + Mobile Toggle */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 lg:justify-self-end">
           <CtaButton
             href="/#contact"
             label="Partner With Us"
             variant={isHeroTransparent ? "outline-light" : "primary"}
             onClick={onCloseMobile}
-            className="hidden sm:inline-flex"
+            className="hidden sm:inline-flex sm:min-w-[196px] sm:justify-between"
           />
 
           <button
@@ -136,7 +148,7 @@ function NavbarBar({
             onClick={onToggleMobile}
             aria-expanded={mobileOpen}
             aria-label="Toggle navigation menu"
-            className={`mr-1 flex h-[40px] w-[40px] cursor-pointer items-center justify-center rounded-[8px] border transition-colors lg:hidden ${
+            className={`mr-1 flex h-[40px] w-[40px] cursor-pointer items-center justify-center rounded-[8px] border transition-colors sm:mr-0 sm:h-[56px] sm:w-[56px] sm:rounded-[6px] lg:hidden ${
               isHeroTransparent
                 ? "border-white/35 bg-white/10 text-white hover:bg-white/20"
                 : "border-border-subtle text-heading hover:bg-surface-subtle"

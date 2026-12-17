@@ -12,6 +12,8 @@ import {
   X,
 } from "@phosphor-icons/react";
 
+import { CorporateFilm } from "./CorporateFilm";
+
 const CONNECTIVITY_INDICATORS = [
   { label: "Road Connectivity", Icon: Truck },
   { label: "Rail Connectivity", Icon: Train },
@@ -400,6 +402,9 @@ export function FacilityGallery() {
           </div>
         </div>
       )}
+
+      {/* Corporate Film (part of Manufacturing Facility Showcase) */}
+      <CorporateFilm embedded />
 
       {/* Strategic Location & Connectivity */}
       <div className="mx-auto mt-10 w-full max-w-[1440px] px-4 sm:mt-12 sm:px-8 lg:mt-14 lg:px-[36px]">

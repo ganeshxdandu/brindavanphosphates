@@ -169,15 +169,16 @@ export function CatalogueBrowser({ mode }: CatalogueBrowserProps) {
       )}
 
       {/* Header Row */}
-      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between md:gap-8">
         <h2
           id="catalogue-heading"
-          className="font-sans text-[30px] font-medium leading-[1.14] tracking-[-0.03em] text-heading sm:text-[38px] lg:text-[42px]"
+          className="shrink-0 font-sans text-[30px] font-medium leading-[1.14] tracking-[-0.03em] text-heading sm:text-[36px] lg:text-[42px]"
         >
-          Our Product <span className="text-brand">Portfolio</span>
+          Our Product <br className="hidden md:block" />
+          <span className="text-brand">Portfolio</span>
         </h2>
 
-        <p className="max-w-[640px] text-balance font-sans tracking-tight text-[15px] font-normal leading-[1.5] text-muted sm:text-[17px] lg:text-[20px]">
+        <p className="max-w-[360px] font-sans tracking-tight text-[15px] font-normal leading-[1.5] text-muted sm:max-w-[420px] sm:text-[17px] md:max-w-[340px] lg:max-w-[440px] lg:text-[20px]">
           A wide range of pharmaceutical formulations across tablets, capsules,
           liquid orals and semi-solid preparations.
         </p>
@@ -186,7 +187,7 @@ export function CatalogueBrowser({ mode }: CatalogueBrowserProps) {
       {/* Search & Primary Action Controls */}
       <div className="mt-8 flex flex-col gap-3.5 lg:mt-10 lg:flex-row lg:items-center lg:justify-between">
         {/* Search Box */}
-        <div className="flex h-[48px] w-full items-center justify-between gap-2 rounded-[8px] border border-border-subtle bg-page pl-3.5 pr-[5px] transition-colors focus-within:border-brand sm:w-[340px]">
+        <div className="flex h-[48px] w-full items-center justify-between gap-2 rounded-[8px] border border-border-subtle bg-page pl-3.5 pr-[5px] transition-colors focus-within:border-brand lg:w-[340px]">
           <input
             type="text"
             value={query}
