@@ -30,7 +30,7 @@ const PARTNERSHIP_MODELS: PartnershipModel[] = [
     description:
       "Scalable pharmaceutical manufacturing solutions tailored to diverse production requirements.",
     popupPositionClass: "md:top-3",
-    badge: "WHO-GMP & Revised Schedule M",
+    badge: "WHO-GMP & Revised Schedule M Aligned",
     subtitle: "Why partner with BRIPHA for contract manufacturing",
     highlights: [
       {

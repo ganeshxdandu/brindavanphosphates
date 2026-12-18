@@ -92,7 +92,7 @@ const RESOURCE_LINKS = [
 
 const REGULATORY_BADGES = [
   "State FDA · Form 25 & 28",
-  "WHO-GMP & Revised Schedule M",
+  "WHO-GMP & Revised Schedule M Aligned",
 ] as const;
 
 export function Footer() {
