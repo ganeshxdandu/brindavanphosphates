@@ -1,4 +1,4 @@
-export const FORMSPREE_ENDPOINT = "https://formspree.io/f/myejjoyb";
+export const FORMSPREE_ENDPOINT = "https://formspree.io/f/xrpkyyvy";
 
 export interface EnquirySubmissionPayload {
   fullName: string;

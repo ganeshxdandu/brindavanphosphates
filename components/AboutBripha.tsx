@@ -5,6 +5,7 @@ import {
   Brain,
   Lightning,
   NavigationArrow,
+  SealCheck,
   Stack,
 } from "@phosphor-icons/react";
 
@@ -201,15 +202,34 @@ export function AboutBripha() {
             className="max-sm:sticky max-sm:top-0 max-sm:z-20 max-sm:bg-page max-sm:pt-8 max-sm:pb-6 sm:contents"
           >
             <p className="font-sans text-[14px] font-normal tracking-[-0.01em] text-eyebrow sm:text-[15px]">
-              Introducing BRIPHA
+              About Us
             </p>
 
             <h2
               id="about-bripha-heading"
               className="mt-4 max-w-[1180px] font-sans text-[22px] font-normal leading-[1.22] tracking-[-0.01em] text-brand min-[375px]:text-[23px] min-[400px]:text-[24.5px] min-[430px]:text-[26px] sm:mt-6 sm:text-[36px] sm:leading-[1.2] sm:tracking-[-0.015em] lg:text-[44px] xl:text-[50px]"
             >
-              <span>Brindavan Phosphates Pharma</span>
-              <br className="sm:hidden" />{" "}
+              <span>
+                BRIPHA (A Unit of Brindavan Phosphates{" "}
+                <span className="inline-flex h-[28px] max-w-[175px] items-center gap-1.5 overflow-hidden align-middle rounded-full border border-brand/15 bg-gradient-to-r from-card-tinted to-[#e1f0f3] px-2.5 font-sans text-[12px] font-medium leading-none tracking-[-0.01em] text-brand sm:h-[38px] sm:max-w-[220px] sm:gap-2 sm:px-3.5 sm:text-[14px] lg:h-[46px] lg:max-w-[250px] lg:px-4 lg:text-[16px] xl:h-[52px] xl:max-w-[280px] xl:text-[18px]">
+                  <SealCheck
+                    weight="fill"
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 sm:h-5 sm:w-5 lg:h-6 lg:w-6 xl:h-7 xl:w-7"
+                  />
+                  <span className="min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent_0%,#000_8%,#000_92%,transparent_100%)]">
+                    <span className="flex w-max items-center whitespace-nowrap will-change-transform animate-[typography-marquee-scroll_10s_linear_infinite]">
+                      <span className="pr-4">
+                        32+ Years of Trust &amp; Excellence &bull;
+                      </span>
+                      <span aria-hidden="true" className="pr-4">
+                        32+ Years of Trust &amp; Excellence &bull;
+                      </span>
+                    </span>
+                  </span>
+                </span>
+                )
+              </span>{" "}
               {REVEAL_WORDS.map((word, index) => (
                 <span key={`${word}-${index}`}>
                   <span
