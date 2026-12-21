@@ -5,9 +5,12 @@ import {
 } from "@/components/LegalDocumentPage";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | BRIPHA",
+  title: "Terms & Conditions",
   description:
     "Terms and Conditions governing access to and use of the website of Bripha, a unit of Brindavan Phosphates Pvt Ltd.",
+  alternates: {
+    canonical: "/terms-and-conditions",
+  },
 };
 
 const TERMS_SECTIONS: LegalSection[] = [

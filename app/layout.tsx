@@ -5,12 +5,63 @@ import { EnquiryProvider } from "@/components/EnquiryProvider";
 import { Footer } from "@/components/Footer";
 import { LenisProvider } from "@/components/LenisProvider";
 import { ScrollManager } from "@/components/ScrollManager";
+import {
+  buildOrganizationJsonLd,
+  DEFAULT_DESCRIPTION,
+  DEFAULT_OG_IMAGE,
+  DEFAULT_TITLE,
+  LEGAL_ENTITY_NAME,
+  SITE_KEYWORDS,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "BRIPHA — Global Trust Through Local Excellence",
-  description:
-    "Pharmaceutical contract manufacturing supported by established quality systems, regulatory discipline and dedicated production facilities.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: DEFAULT_TITLE,
+    template: "%s | BRIPHA",
+  },
+  description: DEFAULT_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
+  authors: [{ name: LEGAL_ENTITY_NAME, url: SITE_URL }],
+  creator: LEGAL_ENTITY_NAME,
+  publisher: LEGAL_ENTITY_NAME,
+  category: "Pharmaceutical Manufacturing",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 2560,
+        height: 1440,
+        alt: "BRIPHA pharmaceutical contract manufacturing cleanroom facility",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -20,6 +71,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${calSans.variable} ${playfairDisplay.variable} min-h-full antialiased`}
     >
       <body className="min-h-full bg-page font-sans text-body">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(buildOrganizationJsonLd()),
+          }}
+        />
         <LenisProvider>
           <EnquiryProvider>
             <Suspense fallback={null}>

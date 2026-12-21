@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
 import { GroupLogoStrip } from "@/components/GroupLogoStrip";
 import { AboutBripha } from "@/components/AboutBripha";
@@ -9,6 +10,12 @@ import { GroupExpertise } from "@/components/GroupExpertise";
 import { Marquee } from "@/components/Marquee";
 import { FacilityGallery } from "@/components/FacilityGallery";
 import { ContactEnquiry } from "@/components/ContactEnquiry";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function Home() {
   return (

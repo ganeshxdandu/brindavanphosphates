@@ -5,9 +5,12 @@ import {
 } from "@/components/LegalDocumentPage";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | BRIPHA",
+  title: "Privacy Policy",
   description:
     "Privacy Policy for Bripha, a unit of Brindavan Phosphates Pvt Ltd, outlining how information collected through our website is used and protected.",
+  alternates: {
+    canonical: "/privacy-policy",
+  },
 };
 
 const PRIVACY_SECTIONS: LegalSection[] = [
