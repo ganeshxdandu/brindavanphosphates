@@ -70,6 +70,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${calSans.variable} ${playfairDisplay.variable} min-h-full antialiased`}
     >
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/hero/bripha_hero_01_mobile.webp"
+          media="(max-width: 767px)"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/hero/bripha_hero_01.webp"
+          media="(min-width: 768px)"
+          fetchPriority="high"
+        />
+      </head>
       <body className="min-h-full bg-page font-sans text-body">
         <script
           type="application/ld+json"

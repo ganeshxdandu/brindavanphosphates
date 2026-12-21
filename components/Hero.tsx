@@ -1,17 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { Navbar } from "@/components/Navbar";
 import { CtaButton } from "@/components/CtaButton";
 
 const HERO_SLIDES = [
   {
     src: "/hero/bripha_hero_01.webp",
+    mobileSrc: "/hero/bripha_hero_01_mobile.webp",
     alt: "Pharmaceutical specialist operating a stainless steel sterile processing vessel in a BRIPHA cleanroom",
   },
   {
     src: "/hero/bripha_hero_02.webp",
+    mobileSrc: "/hero/bripha_hero_02_mobile.webp",
     alt: "BRIPHA manufacturing technician standing on the cleanroom production platform",
   },
 ] as const;
@@ -46,18 +47,19 @@ export function Hero() {
         {HERO_SLIDES.map((slide, idx) => {
           const isActive = idx === activeSlide;
           return (
-            <Image
-              key={slide.src}
-              src={slide.src}
-              alt={slide.alt}
-              fill
-              priority={idx === 0}
-              loading="eager"
-              sizes="100vw"
-              className={`object-cover object-center transition-opacity duration-1000 ease-in-out motion-reduce:transition-none ${
-                isActive ? "opacity-100" : "opacity-0"
-              }`}
-            />
+            <picture key={slide.src} className="absolute inset-0 block h-full w-full">
+              <source media="(max-width: 767px)" srcSet={slide.mobileSrc} />
+              <img
+                src={slide.src}
+                alt={slide.alt}
+                loading={idx === 0 ? "eager" : "lazy"}
+                fetchPriority={idx === 0 ? "high" : "low"}
+                decoding={idx === 0 ? "sync" : "async"}
+                className={`h-full w-full object-cover object-center transition-opacity duration-1000 ease-in-out motion-reduce:transition-none ${
+                  isActive ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            </picture>
           );
         })}
 

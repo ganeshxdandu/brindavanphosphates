@@ -114,7 +114,7 @@ export function CorporateFilm({ embedded = false }: { embedded?: boolean }) {
       <div className="group relative aspect-video w-full overflow-hidden rounded-[16px] bg-black sm:rounded-[20px] lg:aspect-auto lg:h-[90vh] lg:rounded-[22px]">
         {/* Facility thumbnail poster */}
         <Image
-          src="/thumbnail.png"
+          src="/thumbnail.webp"
           alt="BRIPHA Production Block manufacturing facility"
           fill
           sizes="(max-width: 1440px) 100vw, 1368px"

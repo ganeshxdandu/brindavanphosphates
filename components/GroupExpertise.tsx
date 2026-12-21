@@ -347,7 +347,7 @@ export function GroupExpertise() {
                             className="pointer-events-none -mt-10 -mb-6 -mr-6 ml-auto w-[340px] max-w-[calc(100%+24px)] select-none sm:-mt-16 sm:-mb-7 sm:-mr-8 sm:w-[460px] sm:max-w-[calc(100%+32px)] md:-mt-24 md:w-[540px] lg:absolute lg:right-0 lg:bottom-0 lg:m-0 lg:w-[440px] lg:max-w-none xl:w-[500px]"
                         >
                             <Image
-                                src="/building_corner.png"
+                                src="/building_corner.webp"
                                 alt=""
                                 width={994}
                                 height={595}
