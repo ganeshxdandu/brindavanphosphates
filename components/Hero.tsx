@@ -7,11 +7,11 @@ import { CtaButton } from "@/components/CtaButton";
 
 const HERO_SLIDES = [
   {
-    src: "/hero/bripha_hero_01.png",
+    src: "/hero/bripha_hero_01.webp",
     alt: "Pharmaceutical specialist operating a stainless steel sterile processing vessel in a BRIPHA cleanroom",
   },
   {
-    src: "/hero/bripha_hero_02.png",
+    src: "/hero/bripha_hero_02.webp",
     alt: "BRIPHA manufacturing technician standing on the cleanroom production platform",
   },
 ] as const;
@@ -53,7 +53,6 @@ export function Hero() {
               fill
               priority={idx === 0}
               loading="eager"
-              quality={95}
               sizes="100vw"
               className={`object-cover object-center transition-opacity duration-1000 ease-in-out motion-reduce:transition-none ${
                 isActive ? "opacity-100" : "opacity-0"

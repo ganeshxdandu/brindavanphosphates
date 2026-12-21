@@ -25,14 +25,13 @@ const nextConfig: NextConfig = {
     "172.*.*.*",
     ...getLocalNetworkOrigins(),
   ],
+  output: "export",
   experimental: {
     agentFeedback: true,
   },
   images: {
-    qualities: [75, 95],
+    unoptimized: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
