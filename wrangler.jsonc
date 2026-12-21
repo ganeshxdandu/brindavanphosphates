@@ -6,6 +6,6 @@
     "not_found_handling": "404-page"
   },
   "vars": {
-    "NEXT_PUBLIC_RECAPTCHA_SITE_KEY": "6Ld_WUkuAAAAAGTNPBumrwVG7_J54IM8lXKU1Vxs"
+    "NEXT_PUBLIC_RECAPTCHA_SITE_KEY": "6LdNl00uAAAAAPFATb-9WOr5WnZ4v7BCoop1_PLX"
   }
 }
