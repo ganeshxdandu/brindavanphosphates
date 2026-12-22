@@ -44,7 +44,7 @@ export async function submitEnquiry(
           ? { "g-recaptcha-response": payload.recaptchaToken }
           : {}),
         _replyto: payload.workEmail,
-        _subject: `BRIPHA Enquiry — ${payload.requirement} (${payload.companyName})`,
+        _subject: `BRIPHA Enquiry — ${payload.requirement.trim() || "General Manufacturing Enquiry"} (${payload.companyName})`,
       }),
     });
 

@@ -227,6 +227,12 @@ function EnquiryModalBody({
                   className="font-sans text-[13px] font-normal tracking-[-0.01em] text-brand"
                 >
                   Full Name
+                  <span
+                    aria-hidden="true"
+                    className="ml-0.5 text-[11px] text-accent-crimson"
+                  >
+                    *
+                  </span>
                 </label>
                 <input
                   id="enquiry-full-name"
@@ -246,6 +252,12 @@ function EnquiryModalBody({
                   className="font-sans text-[13px] font-normal tracking-[-0.01em] text-brand"
                 >
                   Company Name
+                  <span
+                    aria-hidden="true"
+                    className="ml-0.5 text-[11px] text-accent-crimson"
+                  >
+                    *
+                  </span>
                 </label>
                 <input
                   id="enquiry-company"
@@ -265,6 +277,12 @@ function EnquiryModalBody({
                   className="font-sans text-[13px] font-normal tracking-[-0.01em] text-brand"
                 >
                   Work Email
+                  <span
+                    aria-hidden="true"
+                    className="ml-0.5 text-[11px] text-accent-crimson"
+                  >
+                    *
+                  </span>
                 </label>
                 <input
                   id="enquiry-email"
@@ -284,6 +302,12 @@ function EnquiryModalBody({
                   className="font-sans text-[13px] font-normal tracking-[-0.01em] text-brand"
                 >
                   Phone Number
+                  <span
+                    aria-hidden="true"
+                    className="ml-0.5 text-[11px] text-accent-crimson"
+                  >
+                    *
+                  </span>
                 </label>
                 <input
                   id="enquiry-phone"
@@ -307,7 +331,6 @@ function EnquiryModalBody({
                 <input
                   id="enquiry-requirement"
                   type="text"
-                  required
                   value={requirement}
                   onChange={(e) => setRequirement(e.target.value)}
                   className="h-[46px] w-full rounded-[8px] border border-border-subtle bg-surface-subtle/50 px-3.5 font-sans text-[13.5px] text-heading focus:border-brand focus:bg-page focus:outline-none"
@@ -325,7 +348,6 @@ function EnquiryModalBody({
                 <input
                   id="enquiry-dosage-form"
                   type="text"
-                  required
                   value={dosageForm}
                   onChange={(e) => setDosageForm(e.target.value)}
                   className="h-[46px] w-full rounded-[8px] border border-border-subtle bg-surface-subtle/50 px-3.5 font-sans text-[13.5px] text-heading focus:border-brand focus:bg-page focus:outline-none"

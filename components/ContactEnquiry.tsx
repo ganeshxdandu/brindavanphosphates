@@ -74,6 +74,7 @@ interface FieldConfig {
   label: string;
   type: "text" | "email" | "tel";
   autoComplete?: string;
+  required?: boolean;
 }
 
 const ENQUIRY_FIELDS: FieldConfig[] = [
@@ -110,12 +111,14 @@ const ENQUIRY_FIELDS: FieldConfig[] = [
     key: "requirement",
     label: "Manufacturing Requirement",
     type: "text",
+    required: false,
   },
   {
     id: "contact-dosage-form",
     key: "dosageForm",
     label: "Product / Dosage Form",
     type: "text",
+    required: false,
   },
 ];
 
@@ -269,11 +272,19 @@ export function ContactEnquiry() {
                     <div key={field.key} className="flex flex-col gap-1.5">
                       <label htmlFor={field.id} className={LABEL_CLASS}>
                         {field.label}
+                        {field.required !== false && (
+                          <span
+                            aria-hidden="true"
+                            className="ml-0.5 text-[11px] text-accent-crimson"
+                          >
+                            *
+                          </span>
+                        )}
                       </label>
                       <input
                         id={field.id}
                         type={field.type}
-                        required
+                        required={field.required !== false}
                         autoComplete={field.autoComplete}
                         value={form[field.key]}
                         onChange={(e) => updateField(field.key, e.target.value)}
