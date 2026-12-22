@@ -36,7 +36,6 @@ function NavbarBar({
   onCloseMobile,
 }: NavbarBarProps) {
   const isMinimal = variant === "minimal";
-  const isHeroTransparent = variant === "hero" && !floating;
   const lenis = useLenis();
 
   const handleNavClick = (
@@ -62,44 +61,27 @@ function NavbarBar({
     }
   };
 
-  const navSurfaceClass = floating
-    ? "border border-border-subtle/90 bg-white/92 backdrop-blur-md shadow-[0_12px_34px_rgba(10,60,68,0.12)]"
-    : isMinimal
-      ? "border border-border-subtle bg-navbar shadow-none"
-      : "bg-transparent shadow-none";
+  const navSurfaceClass =
+    floating || !isMinimal
+      ? "border border-border-subtle/90 bg-white/92 backdrop-blur-md shadow-[0_12px_34px_rgba(10,60,68,0.12)]"
+      : "border border-border-subtle bg-navbar shadow-none";
 
   return (
     <>
       <nav
         aria-label={floating ? "Floating navigation" : "Primary navigation"}
-        className={`flex h-[64px] w-full items-center justify-between rounded-[12px] lg:grid lg:grid-cols-[1fr_auto_1fr] ${
-          isHeroTransparent ? "px-1 sm:px-2" : "pl-4 pr-[4px] sm:pl-5"
-        } ${navSurfaceClass}`}
+        className={`flex h-[64px] w-full items-center justify-between rounded-[12px] pl-4 pr-[4px] sm:pl-5 lg:grid lg:grid-cols-[1fr_auto_1fr] ${navSurfaceClass}`}
       >
         {/* Left Brand Mark */}
         <Link
           href="/"
           onClick={onCloseMobile}
-          className={`flex shrink-0 items-center rounded lg:justify-self-start focus-visible:outline-2 focus-visible:outline-offset-4 ${
-            isHeroTransparent
-              ? "focus-visible:outline-white"
-              : "focus-visible:outline-[var(--focus-ring)]"
-          }`}
+          className="flex shrink-0 items-center rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring)] lg:justify-self-start"
         >
-          <span
-            className={
-              isHeroTransparent
-                ? "inline-flex h-[40px] items-center justify-center rounded-[8px] bg-white/95 px-2.5 shadow-[0_6px_20px_rgba(6,37,42,0.16)] ring-1 ring-white/70 backdrop-blur-md sm:h-[56px] sm:w-[196px] sm:rounded-[6px] sm:px-3"
-                : "inline-flex items-center"
-            }
-          >
+          <span className="inline-flex items-center">
             <BriphaLogo
               variant="color"
-              className={
-                isHeroTransparent
-                  ? "h-[24px] w-auto sm:h-[34px]"
-                  : "h-[34px] w-auto sm:h-[38px]"
-              }
+              className="h-[34px] w-auto sm:h-[38px]"
             />
           </span>
         </Link>
@@ -117,13 +99,9 @@ function NavbarBar({
                   href={item.href}
                   onClick={(event) => handleNavClick(event, item.href)}
                   className={`text-[14px] tracking-tight transition-colors ${
-                    isHeroTransparent
-                      ? isActive
-                        ? "font-medium text-white"
-                        : "font-normal text-white/80 hover:text-white"
-                      : isActive
-                        ? "font-medium text-brand"
-                        : "font-normal text-muted hover:text-brand"
+                    isActive
+                      ? "font-medium text-brand"
+                      : "font-normal text-muted hover:text-brand"
                   }`}
                 >
                   {item.label}
@@ -138,7 +116,7 @@ function NavbarBar({
           <CtaButton
             href="/#contact"
             label="Partner With Us"
-            variant={isHeroTransparent ? "outline-light" : "primary"}
+            variant="primary"
             onClick={onCloseMobile}
             className="hidden sm:inline-flex sm:min-w-[196px] sm:justify-between"
           />
@@ -148,11 +126,7 @@ function NavbarBar({
             onClick={onToggleMobile}
             aria-expanded={mobileOpen}
             aria-label="Toggle navigation menu"
-            className={`mr-1 flex h-[40px] w-[40px] cursor-pointer items-center justify-center rounded-[8px] border transition-colors sm:mr-0 sm:h-[56px] sm:w-[56px] sm:rounded-[6px] lg:hidden ${
-              isHeroTransparent
-                ? "border-white/35 bg-white/10 text-white hover:bg-white/20"
-                : "border-border-subtle text-heading hover:bg-surface-subtle"
-            }`}
+            className="mr-1 flex h-[40px] w-[40px] cursor-pointer items-center justify-center rounded-[8px] border border-border-subtle text-heading transition-colors hover:bg-surface-subtle sm:mr-0 sm:h-[56px] sm:w-[56px] sm:rounded-[6px] lg:hidden"
           >
             <svg
               width="18"
