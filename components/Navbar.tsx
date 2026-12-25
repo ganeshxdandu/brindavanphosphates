@@ -63,7 +63,7 @@ function NavbarBar({
 
   const navSurfaceClass =
     floating || !isMinimal
-      ? "border border-border-subtle/90 bg-white/92 backdrop-blur-md shadow-[0_12px_34px_rgba(10,60,68,0.12)]"
+      ? "border border-white/65 bg-white/75 backdrop-blur-xl backdrop-saturate-150 ring-1 ring-teal-900/5 shadow-[0_12px_34px_rgba(10,60,68,0.12)]"
       : "border border-border-subtle bg-navbar shadow-none";
 
   return (
@@ -158,10 +158,10 @@ function NavbarBar({
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div
-          className={`mt-2 rounded-[12px] border border-border-subtle bg-white/98 p-4 backdrop-blur-md lg:hidden ${
+          className={`mt-2 rounded-[12px] p-4 lg:hidden ${
             floating || !isMinimal
-              ? "shadow-[0_14px_34px_rgba(10,60,68,0.12)]"
-              : "shadow-[0_2px_8px_rgba(10,60,68,0.04)]"
+              ? "border border-white/65 bg-white/85 backdrop-blur-xl backdrop-saturate-150 ring-1 ring-teal-900/5 shadow-[0_14px_34px_rgba(10,60,68,0.12)]"
+              : "border border-border-subtle bg-white/98 backdrop-blur-md shadow-[0_2px_8px_rgba(10,60,68,0.04)]"
           }`}
         >
           <ul className="flex flex-col gap-1.5">

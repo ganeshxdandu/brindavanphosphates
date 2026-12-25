@@ -70,7 +70,7 @@ const DOSAGE_LINES = [
 const RESOURCE_LINKS = [
   {
     label: "Brochure (PDF)",
-    href: "/Company%20Intro%20v2-%20Aug%202026.pdf",
+    href: "/Company%20Intro%20v3%20-%20Dec%202026.pdf",
     external: true,
   },
   {
